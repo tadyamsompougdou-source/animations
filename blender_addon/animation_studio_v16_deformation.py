@@ -181,11 +181,31 @@ class AS16_OT_face_shapes(bpy.types.Operator):
                 co.z = 0.39 + (co.z - 0.39) * 0.12
             return co
 
+        def viseme_a(co):
+            if co.y < -0.55 and -0.25 < co.z < 0.20 and abs(co.x) < 0.48:
+                co.z -= 0.13 * (1.0 - abs(co.x) / 0.48)
+            return co
+
+        def viseme_o(co):
+            if co.y < -0.55 and -0.20 < co.z < 0.24 and abs(co.x) < 0.48:
+                co.x *= 0.82
+                co.z -= 0.06
+            return co
+
+        def viseme_e(co):
+            if co.y < -0.55 and -0.20 < co.z < 0.24 and abs(co.x) < 0.48:
+                co.x *= 1.10
+                co.z += 0.025
+            return co
+
         for name, fn in (
             ("Bouche_Ouverte", mouth_open),
             ("Sourire", smile),
             ("Clignement_G", blink_left),
             ("Clignement_D", blink_right),
+            ("Viseme_A", viseme_a),
+            ("Viseme_O", viseme_o),
+            ("Viseme_E", viseme_e),
         ):
             add_shape_key(head, name, fn)
 
