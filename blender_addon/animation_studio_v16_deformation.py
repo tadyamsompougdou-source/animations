@@ -72,7 +72,7 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
             return {'CANCELLED'}
 
         source_names = (
-            "AS13_Bassin", "AS13_Torse", "AS13_Tete",
+            "AS13_Bassin", "AS13_Torse",
             "AS13_BrasSup_G", "AS13_BrasInf_G", "AS13_BrasSup_D", "AS13_BrasInf_D",
             "AS13_Cuisse_G", "AS13_Mollet_G", "AS13_Pied_G",
             "AS13_Cuisse_D", "AS13_Mollet_D", "AS13_Pied_D",
@@ -132,6 +132,9 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
         assign_nearest_bone_weights(body, rig)
         arm_mod = body.modifiers.new("AS16_Deformation_Armature", 'ARMATURE')
         arm_mod.object = rig
+        for source in sources:
+            source.hide_set(True)
+            source.hide_render = True
         body["AS16_Skinned"] = True
         body["AS16_Note"] = "Pondération automatique géométrique à deux os les plus proches; retouches manuelles recommandées."
         body.show_wire = False
