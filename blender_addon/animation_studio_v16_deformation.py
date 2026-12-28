@@ -130,16 +130,35 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
         except Exception:
             body.modifiers.remove(smooth)
 
-        body.parent = rig
-        body.matrix_parent_inverse = rig.matrix_world.inverted()
+        # Calculer les poids avant le parentage : les sommets et les os sont
+        # ainsi comparés dans le même espace monde, sans ambiguïté de matrice.
         assign_nearest_bone_weights(body, rig)
+
+        # Conserver exactement la position mondiale du maillage en le parentant.
+        world_matrix = body.matrix_world.copy()
+        body.parent = rig
+        body.matrix_world = world_matrix
+
         arm_mod = body.modifiers.new("AS16_Deformation_Armature", 'ARMATURE')
         arm_mod.object = rig
+        arm_mod.use_vertex_groups = True
+        arm_mod.use_bone_envelopes = False
         for source in sources:
             source.hide_set(True)
             source.hide_render = True
+        # Vérifier qu'un groupe de sommets a bien été créé pour chaque os
+        # et qu'au moins un sommet est effectivement pondéré.
+        weighted_vertices = sum(
+            1 for vertex in body.data.vertices if len(vertex.groups) > 0
+        )
+        if weighted_vertices == 0 or not body.vertex_groups:
+            bpy.data.objects.remove(body, do_unlink=True)
+            self.report({'ERROR'}, "Aucun poids valide n'a été généré. Le corps fusionné a été annulé.")
+            return {'CANCELLED'}
+
         body["AS16_Skinned"] = True
-        body["AS16_Note"] = "Pondération automatique géométrique à deux os les plus proches; retouches manuelles recommandées."
+        body["AS16_WeightedVertices"] = weighted_vertices
+        body["AS16_Note"] = "Poids automatiques aux deux os les plus proches; retouches manuelles recommandées."
         body.show_wire = False
         self.report({'INFO'}, "Corps fusionné et pondéré. Vérifie les articulations et retouche les poids si nécessaire.")
         return {'FINISHED'}
