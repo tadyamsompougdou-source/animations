@@ -1,10 +1,15 @@
-# Journal des versions\n\n## V21.0 — commandes faciales manuelles\n- Curseurs des shape keys V16 existantes.\n- Insertion groupée des images-clés à la frame courante et remise à zéro.\n- README, Skill, installateur et guide actualisés.\n
+# Journal des versions
+
+## V21.0 — commandes faciales manuelles
+- Curseurs des shape keys V16 existantes.
+- Insertion groupée des images-clés à la frame courante et remise à zéro.
+- Correction du script d'installation Windows : liste des modules V13 à V21 valide.
+- README, Skill, installateur et guide actualisés.
 
 ## V20.0 — retargeting BVH initial (prototype non validé)
 - Correspondance par noms normalisés et alias usuels.
 - Contraintes Copy Rotation locales de l'armature BVH vers AS13.
 - Bouton de suppression des contraintes V20.
-- README, Skill, installateur et guide actualisés.
 
 ## V19.0 — pivots talon/plante/pointe et enveloppe d'ouverture de bouche WAV.
 ## V18.0 — snapping IK/FK, import BVH et préréglages de rendu.
