@@ -44,9 +44,29 @@ Après installation, active également **Animation Studio - Assistant central** 
 
 V13 → V14 → V15 → V16 → V17 → V18 → V19 → V20 → V21. Construire le rig V13 avant les extensions qui le complètent. Pour V20, importer d'abord le BVH avec V18, puis rendre son armature active avant de lancer le retargeting.
 
+## Revue qualité — 7 corrections apportées
+
+Une revue externe du code a conduit aux corrections suivantes :
+
+1. La reconstruction du mannequin nettoie maintenant les anciens corps fusionnés et les contrôleurs V13–V15/V19 pour éviter les doublons et objets orphelins.
+2. La tête créée par V13 utilise davantage de géométrie afin que les déformations faciales disposent de suffisamment de sommets.
+3. La fusion V16 construit désormais un maillage temporaire et conserve le dernier corps valide si une nouvelle fusion échoue.
+4. Les pièces sources masquées après une fusion précédente sont dupliquées dans un nouvel objet visible ; les sources ne sont masquées qu'après validation du nouveau corps.
+5. Les sept morphs faciaux utilisent des transitions progressives et V16 conserve les shape keys personnalisées qui ne lui appartiennent pas.
+6. V17 supporte mieux le rechargement des extensions sans réenregistrer deux fois ses propriétés de scène ; V19 valide entièrement le WAV avant de poser les images-clés.
+7. L'Assistant central vérifie le maillage réellement pondéré, indique les modules actifs et un contrôle statique automatisé vérifie la syntaxe et les liens entre boutons et opérateurs.
+
+Les tests automatisés sont statiques : ils ne remplacent pas un essai dans Blender. Pour les lancer depuis la racine du dépôt avec Python :
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions lance également ces contrôles à chaque push et pull request.
+
 ## Limites connues
 
-V20 est un retargeting initial : pas de correction automatique des poses de repos, des proportions ou du root motion. V19 anime l'ouverture de bouche selon l'amplitude, pas les phonèmes. V17 reste nécessaire pour corriger manuellement les visèmes. Les poids V16 sont à retoucher et la tête reste séparée. Les doigts ne disposent pas d'un maillage de main skinné. Pas de capture de mouvement caméra ni de génération IA locale.
+V20 est un retargeting initial : pas de correction automatique des poses de repos, des proportions ou du root motion. V19 anime l'ouverture de bouche selon l'amplitude, pas les phonèmes. V17 reste nécessaire pour corriger manuellement les visèmes. Les poids V16 restent automatiques et doivent être vérifiés ; la tête reste séparée. Les morphs faciaux sont une première base sur une tête sphérique, pas encore un visage détaillé avec yeux, lèvres et dents. Les doigts ne disposent pas d'un maillage de main skinné. Pas de capture de mouvement caméra ni de génération IA locale.
 
 ## Configuration modeste
 
