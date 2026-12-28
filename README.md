@@ -9,7 +9,7 @@ Installer Blender, décompresser le dépôt puis ouvrir PowerShell dans son doss
     Set-ExecutionPolicy -Scope Process Bypass
     .\scripts\install_windows.ps1
 
-Le script copie V13 à V20 dans les dossiers Add-ons classiques des versions Blender détectées. Active les neuf extensions dans Blender. Voir docs/INSTALLATION_HORS_LIGNE.md.
+Le script copie V13 à V21 dans les dossiers Add-ons classiques des versions Blender détectées. Active les neuf extensions dans Blender. Voir docs/INSTALLATION_HORS_LIGNE.md.
 
 ## Modules
 
@@ -20,7 +20,8 @@ Le script copie V13 à V20 dans les dossiers Add-ons classiques des versions Ble
 - V17 : séquenceur manuel A/O/E/SIL.
 - V18 : snapping IK/FK, import BVH et préréglages de rendu.
 - V19 : pivots talon/plante/pointe et ouverture de bouche depuis l'amplitude WAV.
-- V20 : retargeting initial par correspondance de noms et Copy Rotation depuis une armature BVH vers AS13.\n- V21 : curseurs faciaux et insertion groupée d'images-clés sur les shape keys V16.
+- V20 : retargeting initial par correspondance de noms et Copy Rotation depuis une armature BVH vers AS13.
+- V21 : curseurs faciaux et insertion groupée d'images-clés sur les shape keys V16.
 
 ## Ordre de travail
 
@@ -36,7 +37,7 @@ Sur 8 Go de RAM et Intel UHD : Eevee, mode Solid, textures modestes et rendu Bro
 
 ## Validation
 
-Les extensions V13–V20 n'ont pas été exécutées dans une session Blender réelle pour cette livraison. Vérifier API, contraintes, drivers, déformations et résultats dans la version Blender cible avant tout usage de production.
+Les extensions V13–V21 n'ont pas été exécutées dans une session Blender réelle pour cette livraison. Vérifier API, contraintes, drivers, déformations et résultats dans la version Blender cible avant tout usage de production.
 
 ## Documentation
 
@@ -45,7 +46,8 @@ Les extensions V13–V20 n'ont pas été exécutées dans une session Blender r�
 - docs/V17_LIPSYNC_MANUEL.md
 - docs/V18_OUTILS_PRODUCTION.md
 - docs/V19_PIED_AUDIO.md
-- docs/V20_RETARGETING_BVH.md\n- docs/V21_COMMANDES_FACIALES.md
+- docs/V20_RETARGETING_BVH.md
+- docs/V21_COMMANDES_FACIALES.md
 - docs/PLAN_COMPLETUDE.md
 
 Licence MIT.
