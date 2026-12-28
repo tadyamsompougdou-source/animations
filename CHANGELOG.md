@@ -1,5 +1,13 @@
 # Journal des versions
 
+## Correctifs qualité — décembre 2026
+- V13 : reconstruction plus propre, tête haute résolution, caméra de scène réutilisée et opérateurs de mannequin/rig sécurisés en mode Objet.
+- V16 : fusion plus sûre, maillage temporaire, conservation du corps précédent si la fusion échoue, taille voxel par défaut 0,07 et morphs faciaux à transitions progressives.
+- V17/V19 : enregistrement des propriétés plus tolérant au rechargement et validation WAV avant insertion des clés.
+- Assistant central : état réel du skinning et détection des modules.
+- Tests statiques et workflow GitHub Actions : réussite sur le commit de revue statique du 28 décembre 2026 ; les commits de code ultérieurs déclenchent une nouvelle exécution.
+- Ces vérifications ne remplacent pas un test d'exécution dans Blender.
+
 ## V21.0 — commandes faciales manuelles
 - Curseurs des shape keys V16 existantes.
 - Insertion groupée des images-clés à la frame courante et remise à zéro.
