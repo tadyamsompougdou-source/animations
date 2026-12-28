@@ -43,7 +43,7 @@ Sur Windows 11 avec 8 Go de RAM et Intel UHD, commencer avec des réglages simpl
 ## Guides
 
 - [Installation hors ligne](docs/INSTALLATION_HORS_LIGNE.md)
-- [V16 — maillage, visage et contacts](docs/V16_MAIlLAGE_VISAGE_CONTACTS.md)
+- [V16 — maillage, visage et contacts](docs/V16_MAILLAGE_VISAGE_CONTACTS.md)
 - [V17 — lip-sync manuel](docs/V17_LIPSYNC_MANUEL.md)
 - [Plan de complétude](docs/PLAN_COMPLETUDE.md)
 
