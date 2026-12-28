@@ -17,7 +17,27 @@ def _object(name):
 
 def _face_ready():
     head = _object("AS13_Tete")
-    return bool(head and head.type == 'MESH' and head.data.shape_keys)
+    if not head or head.type != 'MESH' or not head.data.shape_keys:
+        return False
+    keys = head.data.shape_keys.key_blocks
+    required = ("Bouche_Ouverte", "Sourire", "Clignement_G",
+                "Clignement_D", "Viseme_A", "Viseme_O", "Viseme_E")
+    return all(keys.get(name) for name in required)
+
+
+def _body_skinned():
+    body = _object("AS16_Corps_Skinned")
+    rig = _object("AS13_Rig")
+    if not body or body.type != 'MESH' or not rig:
+        return False
+    has_modifier = any(
+        modifier.type == 'ARMATURE' and modifier.object == rig
+        for modifier in body.modifiers
+    )
+    has_weights = bool(body.vertex_groups) and any(
+        len(vertex.groups) > 0 for vertex in body.data.vertices
+    )
+    return has_modifier and has_weights
 
 
 class AS00_OT_check_scene(bpy.types.Operator):
@@ -32,7 +52,7 @@ class AS00_OT_check_scene(bpy.types.Operator):
                 "AS13_Bassin", "AS13_Torse", "AS13_Tete",
                 "AS13_Cuisse_G", "AS13_Cuisse_D"))),
             ("Rig", bool(_object("AS13_Rig") and _object("AS13_Rig").type == 'ARMATURE')),
-            ("Corps fusionne", bool(_object("AS16_Corps_Skinned"))),
+            ("Corps fusionne et pondere", _body_skinned()),
             ("Expressions faciales", _face_ready()),
             ("Controleurs mains", bool(_object("AS14_Hand_CTRL.L") or _object("AS14_Hand_CTRL.R"))),
             ("Controleurs doigts", any(o.name.startswith("AS15_Finger.") for o in bpy.data.objects)),
@@ -59,14 +79,15 @@ class AS00_PT_hub(bpy.types.Panel):
         layout = self.layout
         rig = _object("AS13_Rig")
         body = _object("AS16_Corps_Skinned")
+        body_ready = _body_skinned()
         head = _object("AS13_Tete")
 
         status = layout.box()
         status.label(text="Etat du projet", icon='INFO')
         status.label(text="Rig : " + ("present" if rig else "absent"),
                      icon='CHECKMARK' if rig else 'ERROR')
-        status.label(text="Corps fusionne : " + ("oui" if body else "non"),
-                     icon='CHECKMARK' if body else 'INFO')
+        status.label(text="Corps skinné : " + ("oui" if body_ready else "à vérifier"),
+                     icon='CHECKMARK' if body_ready else 'ERROR')
         status.label(text="Expressions : " + ("pretes" if _face_ready() else "a creer"),
                      icon='CHECKMARK' if _face_ready() else 'INFO')
         layout.operator("as00.check_scene", icon='VIEWZOOM')
