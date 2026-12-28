@@ -1,0 +1,265 @@
+bl_info = {
+    "name": "Animation Studio V16 - Maillage et visage",
+    "author": "Animation Studio",
+    "version": (16, 0, 0),
+    "blender": (3, 6, 0),
+    "location": "Vue 3D > Barre latérale > Studio Anim",
+    "description": "Fusion pondérée du mannequin, morphs faciaux manuels et ancrage de pied",
+    "category": "Animation",
+}
+
+import bpy
+from mathutils import Vector
+
+
+def collection(context):
+    return context.collection or context.scene.collection
+
+
+def distance_point_segment(point, start, end):
+    axis = end - start
+    length_sq = axis.length_squared
+    if length_sq < 1e-10:
+        return (point - start).length
+    t = max(0.0, min(1.0, (point - start).dot(axis) / length_sq))
+    return (point - (start + t * axis)).length
+
+
+def assign_nearest_bone_weights(mesh_obj, rig):
+    groups = {bone.name: mesh_obj.vertex_groups.new(name=bone.name)
+              for bone in rig.data.bones}
+    bone_segments = []
+    for bone in rig.data.bones:
+        start = rig.matrix_world @ bone.head_local
+        end = rig.matrix_world @ bone.tail_local
+        bone_segments.append((bone.name, start, end))
+
+    for vertex in mesh_obj.data.vertices:
+        world = mesh_obj.matrix_world @ vertex.co
+        distances = sorted(
+            ((distance_point_segment(world, start, end), name)
+             for name, start, end in bone_segments),
+            key=lambda item: item[0]
+        )[:2]
+        if not distances:
+            continue
+        if len(distances) == 1 or distances[0][0] < 1e-6:
+            groups[distances[0][1]].add([vertex.index], 1.0, 'REPLACE')
+        else:
+            d0, n0 = distances[0]
+            d1, n1 = distances[1]
+            w0 = 1.0 / max(d0, 1e-5)
+            w1 = 1.0 / max(d1, 1e-5)
+            total = w0 + w1
+            groups[n0].add([vertex.index], w0 / total, 'REPLACE')
+            groups[n1].add([vertex.index], w1 / total, 'REPLACE')
+
+
+class AS16_OT_skin_proxy(bpy.types.Operator):
+    bl_idname = "as16.skin_proxy"
+    bl_label = "Fusionner et pondérer le mannequin"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    voxel_size: bpy.props.FloatProperty(
+        name="Taille voxel", default=0.035, min=0.01, max=0.12,
+        description="Plus petit = plus détaillé mais plus lourd"
+    )
+
+    def execute(self, context):
+        rig = bpy.data.objects.get("AS13_Rig")
+        if not rig or rig.type != 'ARMATURE':
+            self.report({'WARNING'}, "Rig AS13_Rig introuvable.")
+            return {'CANCELLED'}
+
+        source_names = (
+            "AS13_Bassin", "AS13_Torse", "AS13_Tete",
+            "AS13_BrasSup_G", "AS13_BrasInf_G", "AS13_BrasSup_D", "AS13_BrasInf_D",
+            "AS13_Cuisse_G", "AS13_Mollet_G", "AS13_Pied_G",
+            "AS13_Cuisse_D", "AS13_Mollet_D", "AS13_Pied_D",
+        )
+        sources = [bpy.data.objects.get(name) for name in source_names]
+        sources = [obj for obj in sources if obj and obj.type == 'MESH']
+        if len(sources) < 10:
+            self.report({'WARNING'}, "Mannequin V13 incomplet. Recrée-le avant la fusion.")
+            return {'CANCELLED'}
+
+        existing = bpy.data.objects.get("AS16_Corps_Skinned")
+        if existing:
+            bpy.data.objects.remove(existing, do_unlink=True)
+
+        duplicates = []
+        for source in sources:
+            dup = source.copy()
+            dup.data = source.data.copy()
+            collection(context).objects.link(dup)
+            world = source.matrix_world.copy()
+            dup.parent = None
+            dup.matrix_world = world
+            duplicates.append(dup)
+
+        bpy.ops.object.select_all(action='DESELECT')
+        for obj in duplicates:
+            obj.select_set(True)
+        active = duplicates[0]
+        context.view_layer.objects.active = active
+        bpy.ops.object.join()
+        body = context.object
+        body.name = "AS16_Corps_Skinned"
+
+        # Voxel remesh soude les intersections des volumes pour obtenir une
+        # surface continue de départ. Le maillage obtenu reste pédagogique.
+        remesh = body.modifiers.new("AS16_VoxelFusion", 'REMESH')
+        remesh.mode = 'VOXEL'
+        remesh.voxel_size = self.voxel_size
+        remesh.use_smooth_shade = True
+        try:
+            bpy.ops.object.modifier_apply(modifier=remesh.name)
+        except Exception as exc:
+            self.report({'ERROR'}, "Fusion voxel impossible : " + str(exc))
+            bpy.data.objects.remove(body, do_unlink=True)
+            return {'CANCELLED'}
+
+        smooth = body.modifiers.new("AS16_Lissage", 'SMOOTH')
+        smooth.factor = 0.65
+        smooth.iterations = 3
+        try:
+            bpy.ops.object.modifier_apply(modifier=smooth.name)
+        except Exception:
+            body.modifiers.remove(smooth)
+
+        body.parent = rig
+        body.matrix_parent_inverse = rig.matrix_world.inverted()
+        assign_nearest_bone_weights(body, rig)
+        arm_mod = body.modifiers.new("AS16_Deformation_Armature", 'ARMATURE')
+        arm_mod.object = rig
+        body["AS16_Skinned"] = True
+        body["AS16_Note"] = "Pondération automatique géométrique à deux os les plus proches; retouches manuelles recommandées."
+        body.show_wire = False
+        self.report({'INFO'}, "Corps fusionné et pondéré. Vérifie les articulations et retouche les poids si nécessaire.")
+        return {'FINISHED'}
+
+
+def add_shape_key(head, name, transform):
+    key = head.shape_key_add(name=name, from_mix=False)
+    for vertex in head.data.vertices:
+        key.data[vertex.index].co = transform(vertex.co.copy())
+    return key
+
+
+class AS16_OT_face_shapes(bpy.types.Operator):
+    bl_idname = "as16.create_face_shapes"
+    bl_label = "Créer les expressions faciales"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    def execute(self, context):
+        head = bpy.data.objects.get("AS13_Tete")
+        if not head or head.type != 'MESH':
+            self.report({'WARNING'}, "Tête V13 introuvable. Recrée le mannequin segmenté.")
+            return {'CANCELLED'}
+        if head.data.shape_keys:
+            for key in list(head.data.shape_keys.key_blocks)[1:]:
+                head.shape_key_remove(key)
+        head.shape_key_add(name="Basis", from_mix=False)
+
+        def mouth_open(co):
+            if co.y < -0.55 and 0.05 < co.z < 0.55 and abs(co.x) < 0.42:
+                co.z -= 0.10 * (1.0 - abs(co.x) / 0.42)
+            return co
+
+        def smile(co):
+            if co.y < -0.55 and -0.05 < co.z < 0.25 and abs(co.x) < 0.65:
+                co.z += 0.07 * (abs(co.x) / 0.65)
+            return co
+
+        def blink_left(co):
+            if co.y < -0.65 and 0.20 < co.z < 0.58 and -0.72 < co.x < -0.12:
+                co.z = 0.39 + (co.z - 0.39) * 0.12
+            return co
+
+        def blink_right(co):
+            if co.y < -0.65 and 0.20 < co.z < 0.58 and 0.12 < co.x < 0.72:
+                co.z = 0.39 + (co.z - 0.39) * 0.12
+            return co
+
+        for name, fn in (
+            ("Bouche_Ouverte", mouth_open),
+            ("Sourire", smile),
+            ("Clignement_G", blink_left),
+            ("Clignement_D", blink_right),
+        ):
+            add_shape_key(head, name, fn)
+
+        head["AS16_FaceShapes"] = True
+        self.report({'INFO'}, "Expressions créées sur la tête de base. Ajuste les zones selon la forme du modèle.")
+        return {'FINISHED'}
+
+
+class AS16_OT_pin_foot(bpy.types.Operator):
+    bl_idname = "as16.toggle_foot_pin"
+    bl_label = "Ancrer / libérer le pied sélectionné"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    def execute(self, context):
+        ctrl = context.active_object
+        if not ctrl or not ctrl.name.startswith("AS13_Foot_CTRL."):
+            self.report({'WARNING'}, "Sélectionne un contrôleur AS13_Foot_CTRL.")
+            return {'CANCELLED'}
+        name = "AS16_Ancre_" + ctrl.name.split(".")[-1]
+        pin = next((c for c in ctrl.constraints if c.name == "AS16_Pied_Ancre"), None)
+        if pin:
+            ctrl.constraints.remove(pin)
+            anchor = bpy.data.objects.get(name)
+            if anchor:
+                bpy.data.objects.remove(anchor, do_unlink=True)
+            ctrl["AS16_Pinned"] = False
+            self.report({'INFO'}, "Pied libéré.")
+            return {'FINISHED'}
+
+        anchor = bpy.data.objects.new(name, None)
+        collection(context).objects.link(anchor)
+        anchor.empty_display_type = 'SPHERE'
+        anchor.empty_display_size = 0.07
+        anchor.matrix_world = ctrl.matrix_world.copy()
+        pin = ctrl.constraints.new('COPY_LOCATION')
+        pin.name = "AS16_Pied_Ancre"
+        pin.target = anchor
+        pin.owner_space = 'WORLD'
+        pin.target_space = 'WORLD'
+        ctrl["AS16_Pinned"] = True
+        self.report({'INFO'}, "Pied ancré à sa position mondiale actuelle. Déplace l'ancre pour ajuster le contact.")
+        return {'FINISHED'}
+
+
+class AS16_PT_panel(bpy.types.Panel):
+    bl_label = "Animation Studio V16"
+    bl_idname = "AS16_PT_panel"
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = "Studio Anim"
+
+    def draw(self, context):
+        layout = self.layout
+        layout.label(text="Maillage et déformations")
+        layout.operator("as16.skin_proxy", icon='MOD_ARMATURE')
+        layout.operator("as16.create_face_shapes", icon='SHAPEKEY_DATA')
+        layout.separator()
+        layout.label(text="Contact au sol")
+        layout.operator("as16.toggle_foot_pin", icon='CONSTRAINT')
+        layout.label(text="Ancre le contrôleur de pied actif", icon='INFO')
+
+
+CLASSES = (AS16_OT_skin_proxy, AS16_OT_face_shapes, AS16_OT_pin_foot, AS16_PT_panel)
+
+
+def register():
+    for cls in CLASSES:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(CLASSES):
+        bpy.utils.unregister_class(cls)
+
+
+if __name__ == "__main__":
+    register()
