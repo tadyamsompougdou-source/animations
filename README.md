@@ -14,7 +14,7 @@ Le journal d'installation est enregistré dans `%USERPROFILE%\AnimationStudio\lo
 
 ## Assistant central Animation Studio
 
-Le module `animation_studio_assistant.py` ajoute un panneau **Assistant Animation Studio** dans `Vue 3D > Barre latérale > Studio Anim`. Il rassemble les commandes principales des modules V13 à V21 : création de scène et mannequin, fusion du corps, rig et contrôleurs, blocking, phonèmes, animation faciale, audio WAV, import BVH, retargeting et rendu. Les modules V13 à V21 restent installés séparément ; l'assistant central les pilote sans les remplacer.
+Le module `animation_studio_assistant.py` ajoute un panneau **Assistant Animation Studio** dans `Vue 3D > Barre latérale > Studio Anim`. Il rassemble les commandes principales des modules V13 à V21 : création de scène et mannequin, fusion du corps, rig et contrôleurs, blocking, phonèmes, animation faciale, audio WAV, import BVH, retargeting et rendu. Il s'agit d'un tableau de commandes et de diagnostic, pas d'un agent IA autonome. Les modules V13 à V21 restent installés séparément ; l'assistant central les pilote sans les remplacer.
 
 Après installation, active également **Animation Studio - Assistant central** dans `Édition > Préférences > Extensions/Add-ons` (selon la version de Blender). Si Blender était déjà ouvert pendant l'installation, redémarre-le pour charger le nouveau panneau.
 
@@ -49,12 +49,12 @@ V13 → V14 → V15 → V16 → V17 → V18 → V19 → V20 → V21. Construire 
 Une revue externe du code a conduit aux corrections suivantes :
 
 1. La reconstruction du mannequin nettoie maintenant les anciens corps fusionnés et les contrôleurs V13–V15/V19 pour éviter les doublons et objets orphelins.
-2. La tête créée par V13 utilise davantage de géométrie afin que les déformations faciales disposent de suffisamment de sommets.
+2. La tête créée par V13 utilise davantage de géométrie afin que les déformations faciales disposent de suffisamment de sommets ; le mannequin doit être recréé pour bénéficier de cette nouvelle résolution.
 3. La fusion V16 construit désormais un maillage temporaire et conserve le dernier corps valide si une nouvelle fusion échoue.
 4. Les pièces sources masquées après une fusion précédente sont dupliquées dans un nouvel objet visible ; les sources ne sont masquées qu'après validation du nouveau corps.
 5. Les sept morphs faciaux utilisent des transitions progressives et V16 conserve les shape keys personnalisées qui ne lui appartiennent pas.
 6. V17 supporte mieux le rechargement des extensions sans réenregistrer deux fois ses propriétés de scène ; V19 valide entièrement le WAV avant de poser les images-clés.
-7. L'Assistant central vérifie le maillage réellement pondéré, indique les modules actifs et un contrôle statique automatisé vérifie la syntaxe et les liens entre boutons et opérateurs.
+7. L'Assistant central vérifie le maillage réellement pondéré, indique les modules actifs et un contrôle statique automatisé vérifie la syntaxe et les liens entre boutons et opérateurs. Les opérateurs V13 et V16 reviennent aussi en mode Objet avant les opérations de maillage/rig, et la caméra existante est réassignée si la scène n'en a pas.
 
 Les tests automatisés sont statiques : ils ne remplacent pas un essai dans Blender. Pour les lancer depuis la racine du dépôt avec Python :
 
@@ -70,7 +70,7 @@ V20 est un retargeting initial : pas de correction automatique des poses de repo
 
 ## Configuration modeste
 
-Sur 8 Go de RAM et Intel UHD : Eevee, mode Solid, textures modestes et rendu Brouillon à 35 %. Pour V16, commencer avec un voxel de 0,05 à 0,08 m.
+Sur 8 Go de RAM et Intel UHD : Eevee, mode Solid, textures modestes et rendu Brouillon à 35 %. Pour V16, le voxel par défaut est de 0,07 m ; commencer entre 0,05 et 0,08 m et augmenter si la mémoire manque.
 
 ## Validation
 
