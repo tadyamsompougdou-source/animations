@@ -1,4 +1,4 @@
-# Feuille de route — état après V18
+# Feuille de route — état après V19
 
 | Domaine | État |
 |---|---|
@@ -7,12 +7,12 @@
 | Contrôleurs IK bras | V14 |
 | Curseurs IK/FK | V15 |
 | Snapping IK/FK | V18, non validé dans Blender |
-| Rotation simple du pied | V15 |
-| Foot roll talon/plante/pointe | À faire |
+| Foot roll talon/plante/pointe | V19, pivots pilotés par drivers, à valider |
 | Fusion voxel et poids initiaux | V16, retouches manuelles |
 | Shape keys faciales | V16, basiques |
 | Lip-sync manuel A/O/E/SIL | V17 |
-| Lip-sync automatique | Non intégré |
+| Ouverture de bouche depuis amplitude WAV | V19, pas de reconnaissance phonétique |
+| Lip-sync automatique phonème par phonème | Non intégré |
 | Import BVH | V18, import seulement |
 | Retargeting BVH vers AS13 | Manuel / à faire |
 | Capture de mouvement caméra | Non intégrée |
@@ -23,6 +23,6 @@
 | Tests Blender réels | À faire |
 
 ## État réel
-Le dépôt contient un ensemble cohérent de prototypes V13–V18, un installateur Windows et des guides. Il ne peut pas être qualifié de studio de production terminé : poids, expressions, snapping et compatibilité doivent être validés dans Blender. Les fonctions indiquées « à faire » ne sont pas fournies.
+Le dépôt contient des prototypes V13–V19, un installateur Windows et des guides. Le pied V19 ajoute des pivots de déroulé ; l'audio V19 produit seulement une enveloppe d'ouverture de bouche, sans reconnaissance des phonèmes. Le maillage et les poids restent à corriger. Le retargeting, la main complète, la capture caméra et les tests réels restent à faire.
 
-Sauvegarder le fichier .blend. Construire le rig V13 puis installer V14 à V18. Tester d'abord sur une scène vide et un membre isolé. Sur 8 Go RAM / Intel UHD, commencer avec Eevee et Brouillon.
+Ce projet ne doit pas être annoncé comme production-ready avant validation dans Blender. Sauvegarder le .blend avant toute opération. Sur 8 Go RAM / Intel UHD, commencer avec Eevee et le préréglage Brouillon.
