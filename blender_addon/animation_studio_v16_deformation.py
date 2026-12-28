@@ -171,6 +171,21 @@ def add_shape_key(head, name, transform):
     return key
 
 
+def smooth_falloff(value):
+    value = max(0.0, min(1.0, value))
+    return value * value * (3.0 - 2.0 * value)
+
+
+def face_region_weight(co, center_x, center_z, radius_x, radius_z):
+    # La face regarde vers -Y sur la sphère V13.
+    front = smooth_falloff((-co.y - 0.35) / 0.45)
+    dx = (co.x - center_x) / radius_x
+    dz = (co.z - center_z) / radius_z
+    radius = (dx * dx + dz * dz) ** 0.5
+    region = smooth_falloff((1.0 - radius) / 0.35)
+    return front * region
+
+
 class AS16_OT_face_shapes(bpy.types.Operator):
     bl_idname = "as16.create_face_shapes"
     bl_label = "Créer les expressions faciales"
@@ -181,46 +196,60 @@ class AS16_OT_face_shapes(bpy.types.Operator):
         if not head or head.type != 'MESH':
             self.report({'WARNING'}, "Tête V13 introuvable. Recrée le mannequin segmenté.")
             return {'CANCELLED'}
+        if len(head.data.vertices) < 150:
+            self.report({'WARNING'}, "La tête est trop peu détaillée. Recrée le mannequin avec la V13 mise à jour.")
+            return {'CANCELLED'}
+
+        generated = {
+            "Bouche_Ouverte", "Sourire", "Clignement_G",
+            "Clignement_D", "Viseme_A", "Viseme_O", "Viseme_E"
+        }
         if head.data.shape_keys:
             for key in list(head.data.shape_keys.key_blocks)[1:]:
-                head.shape_key_remove(key)
-        head.shape_key_add(name="Basis", from_mix=False)
+                if key.name in generated:
+                    head.shape_key_remove(key)
+        if not head.data.shape_keys:
+            head.shape_key_add(name="Basis", from_mix=False)
 
         def mouth_open(co):
-            if co.y < -0.55 and 0.05 < co.z < 0.55 and abs(co.x) < 0.42:
-                co.z -= 0.10 * (1.0 - abs(co.x) / 0.42)
+            weight = face_region_weight(co, 0.0, -0.30, 0.48, 0.30)
+            co.z -= 0.17 * weight
+            co.y += 0.045 * weight
             return co
 
         def smile(co):
-            if co.y < -0.55 and -0.05 < co.z < 0.25 and abs(co.x) < 0.65:
-                co.z += 0.07 * (abs(co.x) / 0.65)
+            left = face_region_weight(co, -0.34, -0.23, 0.27, 0.20)
+            right = face_region_weight(co, 0.34, -0.23, 0.27, 0.20)
+            co.z += 0.12 * max(left, right)
             return co
 
         def blink_left(co):
-            if co.y < -0.65 and 0.20 < co.z < 0.58 and -0.72 < co.x < -0.12:
-                co.z = 0.39 + (co.z - 0.39) * 0.12
+            weight = face_region_weight(co, -0.34, 0.30, 0.25, 0.15)
+            co.z = 0.30 + (co.z - 0.30) * (1.0 - 0.92 * weight)
             return co
 
         def blink_right(co):
-            if co.y < -0.65 and 0.20 < co.z < 0.58 and 0.12 < co.x < 0.72:
-                co.z = 0.39 + (co.z - 0.39) * 0.12
+            weight = face_region_weight(co, 0.34, 0.30, 0.25, 0.15)
+            co.z = 0.30 + (co.z - 0.30) * (1.0 - 0.92 * weight)
             return co
 
         def viseme_a(co):
-            if co.y < -0.55 and -0.25 < co.z < 0.20 and abs(co.x) < 0.48:
-                co.z -= 0.13 * (1.0 - abs(co.x) / 0.48)
+            weight = face_region_weight(co, 0.0, -0.30, 0.43, 0.27)
+            co.z -= 0.21 * weight
+            co.y += 0.035 * weight
             return co
 
         def viseme_o(co):
-            if co.y < -0.55 and -0.20 < co.z < 0.24 and abs(co.x) < 0.48:
-                co.x *= 0.82
-                co.z -= 0.06
+            weight = face_region_weight(co, 0.0, -0.30, 0.40, 0.27)
+            co.x *= (1.0 - 0.20 * weight)
+            co.z -= 0.09 * weight
+            co.y -= 0.055 * weight
             return co
 
         def viseme_e(co):
-            if co.y < -0.55 and -0.20 < co.z < 0.24 and abs(co.x) < 0.48:
-                co.x *= 1.10
-                co.z += 0.025
+            weight = face_region_weight(co, 0.0, -0.27, 0.45, 0.24)
+            co.x *= (1.0 + 0.12 * weight)
+            co.z += 0.035 * weight
             return co
 
         for name, fn in (
@@ -235,9 +264,9 @@ class AS16_OT_face_shapes(bpy.types.Operator):
             add_shape_key(head, name, fn)
 
         head["AS16_FaceShapes"] = True
-        self.report({'INFO'}, "Expressions créées sur la tête de base. Ajuste les zones selon la forme du modèle.")
+        head["AS16_FaceNote"] = "Morphs de base sur la tête sphérique V13; ajouter des traits géométriques pour un visage détaillé."
+        self.report({'INFO'}, "7 expressions faciales créées. Les curseurs sont disponibles dans V21.")
         return {'FINISHED'}
-
 
 class AS16_OT_pin_foot(bpy.types.Operator):
     bl_idname = "as16.toggle_foot_pin"
