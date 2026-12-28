@@ -84,6 +84,11 @@ class AS13_OT_proxy(bpy.types.Operator):
             "AS16_Corps_Skinned", "AS13_Rig",
             "AS13_Foot_CTRL.L", "AS13_Foot_CTRL.R",
             "AS13_Knee_POLE.L", "AS13_Knee_POLE.R",
+            "AS14_Hand_CTRL.L", "AS14_Hand_CTRL.R",
+            "AS14_Elbow_POLE.L", "AS14_Elbow_POLE.R",
+            "AS15_Face_CTRL.Jaw", "AS15_Face_CTRL.Eye.L",
+            "AS15_Face_CTRL.Eye.R", "AS15_Face_CTRL.Brow.L",
+            "AS15_Face_CTRL.Brow.R", "AS15_Face_CTRL.Mouth",
             "AS16_Ancre_L", "AS16_Ancre_R",
         ):
             remove_named(name)
