@@ -1,22 +1,26 @@
 # Installation hors ligne — Windows 11
 
-## Préparation
-Télécharge une fois l'installateur Blender depuis le site officiel lorsque tu as une connexion, puis conserve-le sur ton PC ou une clé USB. Blender n'est pas inclus dans ce dépôt.
+## Préparer une fois
+Télécharge Blender depuis le site officiel lorsque tu as une connexion, puis conserve l'installateur localement. Une fois Blender installé, le dépôt et l'extension fonctionnent sans compte, clé API ni cloud.
 
-## Extension
+## Installer l'extension V12
 1. Ouvre Blender.
-2. Va dans **Édition > Préférences**.
-3. Selon la version, ouvre **Extensions > Installer depuis le disque** ou **Add-ons > Install**.
-4. Sélectionne `blender_addon/animation_studio_v11.py` et active **Animation Studio V11**.
-5. Dans la Vue 3D, appuie sur **N**, puis ouvre **Studio Anim**.
+2. Va dans Édition → Préférences → Extensions / Add-ons.
+3. Clique sur Installer depuis le disque et choisis `blender_addon/animation_studio_v12.py`.
+4. Active **Animation Studio V12**.
+5. Dans la Vue 3D, touche **N**, puis ouvre **Studio Anim**.
 
 ## Premier essai
-Clique dans l'ordre sur **Préparer la scène**, **Créer le personnage proxy**, puis **Animer une marche (blocage)**. Lance la lecture avec Espace et enregistre une copie du projet.
+1. Clique sur **Préparer une scène légère**.
+2. Clique sur **Créer le mannequin**.
+3. Clique sur **Créer le rig simple**.
+4. Clique sur **Créer un blocking de marche**.
+5. Sauvegarde sous un nouveau nom.
 
-## Script facultatif
-Dans PowerShell, depuis le dossier du dépôt :
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\install_windows.ps1
-```
-Il crée des dossiers et vérifie les outils présents. Il n'installe aucun programme.
+## Vérification du code hors Blender
+Avec Python installé, exécute depuis le dossier du dépôt :
+`python scripts/check_python.py`
+Ce contrôle vérifie uniquement la syntaxe Python; il ne vérifie pas l'API Blender ni le comportement de l'extension.
+
+## Désinstallation
+Désactive l'extension dans les préférences Blender. Le dépôt ne contient aucun installateur Blender ni paquet tiers.
