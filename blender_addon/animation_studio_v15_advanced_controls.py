@@ -22,6 +22,13 @@ def remove_object(name):
 
 
 def set_driver(owner, data_path, rig, property_name, index=None):
+    try:
+        if index is None:
+            owner.driver_remove(data_path)
+        else:
+            owner.driver_remove(data_path, index)
+    except Exception:
+        pass
     if index is None:
         curve = owner.driver_add(data_path)
     else:
@@ -140,9 +147,11 @@ class AS15_OT_setup(bpy.types.Operator):
                     description="Rotation manuelle du pied autour de l'axe X (radians)",
                     min=-1.2, max=1.2, soft_min=-1.2, soft_max=1.2
                 )
-                set_driver(foot_ctrl, "rotation_euler", rig, "AS15_Legs_IK_FK", 0) if False else None
-                # Le contrôleur garde sa rotation libre : la propriété Foot_Roll
-                # est reliée directement à son axe X par un driver de propriété.
+                # La propriété Foot_Roll pilote l'axe X du contrôleur.
+                try:
+                    foot_ctrl.driver_remove("rotation_euler", 0)
+                except Exception:
+                    pass
                 fc = foot_ctrl.driver_add("rotation_euler", 0)
                 fc.driver.type = 'SCRIPTED'
                 fc.driver.expression = "roll"
