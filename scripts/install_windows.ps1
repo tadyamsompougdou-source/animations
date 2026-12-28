@@ -8,8 +8,9 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $addonSource = Join-Path $repoRoot "blender_addon"
 $requiredFiles = @(
     "animation_studio_v13.py",
-    "animation_studio_v14_controls.py"
-    "animation_studio_v15_advanced_controls.py"
+    "animation_studio_v14_controls.py",
+    "animation_studio_v15_advanced_controls.py",
+    "animation_studio_v16_deformation.py"
 )
 foreach ($file in $requiredFiles) {
     $path = Join-Path $addonSource $file
@@ -46,6 +47,6 @@ foreach ($version in $versions) {
 
 Write-Host ""
 Write-Host "Installation des fichiers terminée." -ForegroundColor Green
-Write-Host "Dans Blender, active V13, V14 et V15 dans Préférences > Add-ons/Extensions."
-Write-Host "Ordre : créer le rig V13, ajouter les contrôleurs V14, puis installer V15."
+Write-Host "Dans Blender, active V13, V14, V15 et V16 dans Préférences > Add-ons/Extensions."
+Write-Host "Ordre : créer le rig V13, ajouter les contrôleurs V14, puis installer V15 et V16."
 Write-Host "Aucun paquet Python tiers requis. TTS hors ligne facultatif : scripts\tts_offline.ps1 (voix Windows installées)." 
