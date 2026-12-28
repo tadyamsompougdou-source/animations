@@ -1,4 +1,4 @@
-# Feuille de route — état après V20
+# Feuille de route — état après V21
 
 | Domaine | État |
 |---|---|
@@ -8,7 +8,7 @@
 | Curseurs et snapping IK/FK | V15/V18, à valider |
 | Foot roll talon/plante/pointe | V19, pivots et drivers, à valider |
 | Fusion voxel et poids initiaux | V16, retouches manuelles |
-| Shape keys faciales | V16, basiques |
+| Shape keys faciales | V16, basiques ; curseurs et clés groupées V21 |
 | Lip-sync manuel A/O/E/SIL | V17 |
 | Ouverture de bouche depuis WAV | V19, amplitude seulement |
 | Reconnaissance phonétique automatique | Non intégrée |
