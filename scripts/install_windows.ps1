@@ -13,7 +13,7 @@ $requiredFiles = @(
     "animation_studio_v17_lipsync.py",
     "animation_studio_v18_production.py",
     "animation_studio_v19_foot_audio.py",
-    "animation_studio_v20_retarget.py"
+    "animation_studio_v20_retarget.py",\n    "animation_studio_v21_face_controls.py"
 )
 foreach ($file in $requiredFiles) {
     $path = Join-Path $addonSource $file
@@ -35,6 +35,6 @@ foreach ($version in $versions) {
     Write-Host "Extensions copiées pour Blender $($version.Name) : $addonDir" -ForegroundColor Green
 }
 Write-Host "Installation des fichiers terminée."
-Write-Host "Active V13 à V20 dans Blender."
-Write-Host "Ordre : V13, V14, V15, V16, V17, V18, V19, V20."
+Write-Host "Active V13 à V21 dans Blender."
+Write-Host "Ordre : V13, V14, V15, V16, V17, V18, V19, V20, V21."
 Write-Host "Aucun paquet Python tiers requis. TTS facultatif : scripts\tts_offline.ps1."
