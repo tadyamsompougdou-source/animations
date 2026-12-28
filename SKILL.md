@@ -1,21 +1,21 @@
-# Skill — Blender Animation Studio V14
+# Skill — Blender Animation Studio V15
 
 ## Mission
-Accompagner un flux d'animation Blender local, en français, avec des actions accessibles par boutons. Aucune clé API, aucun service cloud et aucun abonnement ne doivent être requis.
+Accompagner un flux d'animation Blender local, en français, avec des actions accessibles par boutons. Aucun abonnement, aucune clé API et aucun service cloud ne doivent être nécessaires.
 
 ## Installation et dépendances
-- À l'installation du dépôt sur Windows, lancer `scripts/install_windows.ps1` pour créer les dossiers de travail et copier les extensions V13/V14 dans les dossiers Add-ons des versions Blender détectées.
-- La seule dépendance logicielle est Blender, à installer une fois au préalable.
-- Aucune dépendance Python tierce n'est requise : les extensions utilisent l'API Python intégrée de Blender.
-- Ne jamais lancer une installation logicielle ou un téléchargement externe sans l'indiquer clairement à l'utilisateur.
+- Sur Windows, exécuter `scripts/install_windows.ps1` pour créer les dossiers de travail et copier V13, V14 et V15 dans les dossiers Add-ons des versions Blender détectées.
+- Blender doit être installé une première fois et lancé au moins une fois.
+- Aucune bibliothèque Python tierce n'est requise pour les extensions.
+- Le TTS facultatif utilise Windows SAPI et les voix déjà installées : `scripts/tts_offline.ps1`. Il ne télécharge pas de voix.
+- Ne jamais prétendre installer des logiciels sur l'ordinateur depuis une modification GitHub.
 - Guide : `docs/INSTALLATION_HORS_LIGNE.md`.
 
-## Transparence obligatoire
-- Distinguer les outils de démonstration, les prototypes et les fonctions de production.
-- Ne jamais prétendre qu'une extension a été testée dans Blender si elle ne l'a pas été.
-- Ne pas prétendre installer des logiciels sur l'ordinateur de l'utilisateur depuis une modification GitHub.
-- Prévenir des limites de 8 Go RAM et Intel UHD.
-- Ne pas présenter un blocking comme une animation finale ni un rig primitif comme un auto-rig professionnel.
+## Ordre de mise en route
+1. V13 : scène, mannequin, rig IK des jambes.
+2. V14 : contrôleurs IK des bras.
+3. V15 : commandes IK/FK, rotation simple des pieds, os de doigts et repères faciaux.
+4. Tester sur une copie du projet avant toute production.
 
 ## Méthode d'animation
 Brief → storyboard → poses clés → blocking → breakdowns → spline → polish → caméra/lumière → rendu test → export et contrôle.
@@ -27,16 +27,22 @@ Brief → storyboard → poses clés → blocking → breakdowns → spline → 
 - Contacts de pieds stables; corriger tout glissement.
 - Arcs cohérents pour mains, tête et bassin.
 - Espacements intentionnels et timing vérifié à vitesse réelle.
-- Follow-through et chevauchement ajoutés après validation du mouvement principal.
+- Follow-through et chevauchement après validation du mouvement principal.
 
-## Extension V13
-Préparation de scène, mannequin segmenté, armature pédagogique, contrôleurs IK de pieds et pôles de genou, blocking de marche, marqueurs et réglages de prévisualisation.
+## État des extensions
+- V13 : scène, mannequin segmenté, armature de démonstration, IK jambes, blocking de marche et prévisualisation.
+- V14 : IK bras et pôles de coudes.
+- V15 : curseurs d'influence IK/FK, rotation simple du pied, os de doigts et repères faciaux.
 
-## Extension V14
-Contrôleurs IK de mains et pôles de coudes. V14 complète le rig V13 et nécessite que celui-ci soit créé au préalable.
+## Limites et transparence
+- Les prototypes ne sont pas des outils de production certifiés.
+- La commutation IK/FK ne réalise pas de snapping automatique.
+- Le foot roll est une rotation simple, pas un mécanisme complet de contact.
+- Les doigts ne sont pas encore liés à un maillage organique.
+- Les repères faciaux ne déforment pas le visage.
+- Pas de lip-sync, mocap ou génération IA locale intégrée.
+- Ne jamais prétendre qu'une extension a été testée dans Blender si elle ne l'a pas été.
+- Sur 8 Go RAM et Intel UHD, privilégier Eevee, Solid, textures petites et prévisualisations réduites.
 
-## Limites
-Primitives rigides sans skinning organique, pas de commutation IK/FK complète, pas de verrouillage automatique des pieds au sol, pas de doigts articulés, visage déformable, lip-sync, TTS, mocap ou génération IA. Le code nécessite un test réel dans la version Blender cible.
-
-## Performance
-Sur une configuration modeste, privilégier Eevee, Solid, textures petites, faible résolution de prévisualisation et scènes simples. Sauvegarder souvent et travailler plan par plan.
+## Validation
+`python scripts/check_python.py` vérifie uniquement la syntaxe Python. Un test réel dans la version Blender cible reste obligatoire.
