@@ -25,7 +25,8 @@ try {
         "animation_studio_v18_production.py",
         "animation_studio_v19_foot_audio.py",
         "animation_studio_v20_retarget.py",
-        "animation_studio_v21_face_controls.py"
+        "animation_studio_v21_face_controls.py",
+        "animation_studio_assistant.py"
     )
     foreach ($file in $requiredFiles) {
         $path = Join-Path $addonSource $file
@@ -106,7 +107,7 @@ try {
     Write-Host "Installation terminee. Aucun paquet Python tiers n'est necessaire." -ForegroundColor Green
     Write-Host "Dependances integrees : Python embarque dans Blender, voix TTS SAPI de Windows."
     Write-Host "Outils facultatifs : winget sert uniquement a installer Blender si absent."
-    Write-Host "Ouvre Blender et active V13 a V21 dans Preferences > Add-ons."
+    Write-Host "Ouvre Blender et active V13 a V21, puis Assistant central dans Preferences > Add-ons."
     Write-Host "Journal complet : $logFile"
 }
 catch {
