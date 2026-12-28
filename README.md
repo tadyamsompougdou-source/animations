@@ -1,6 +1,6 @@
-# Blender Animation Studio — V18
+# Blender Animation Studio — V19
 
-Projet local en français pour préparer et apprendre l'animation dans Blender, sans clé API ni service cloud. Le dépôt fournit des extensions Python pédagogiques, pas un logiciel de production certifié.
+Projet local en français pour apprendre et préparer l'animation dans Blender, sans clé API ni service cloud. Il s'agit d'une boîte à outils pédagogique évolutive, pas d'un logiciel de production certifié.
 
 ## Installation Windows
 
@@ -9,7 +9,7 @@ Installer Blender une première fois, décompresser le dépôt puis ouvrir Power
     Set-ExecutionPolicy -Scope Process Bypass
     .\scripts\install_windows.ps1
 
-Le script copie les extensions V13 à V18 dans les dossiers Add-ons classiques des versions Blender détectées. Activer les six extensions dans Blender. Guide : docs/INSTALLATION_HORS_LIGNE.md.
+L'installateur copie V13 à V19 dans les dossiers Add-ons classiques des versions Blender détectées. Active les sept extensions dans Blender. Guide : docs/INSTALLATION_HORS_LIGNE.md.
 
 Aucune bibliothèque Python tierce n'est requise. Le script ne télécharge pas Blender. TTS facultatif : scripts/tts_offline.ps1, qui utilise les voix SAPI déjà installées dans Windows.
 
@@ -20,7 +20,8 @@ Aucune bibliothèque Python tierce n'est requise. Le script ne télécharge pas 
 - V15 : curseurs IK/FK, rotation simple du pied, os de doigts et repères faciaux.
 - V16 : fusion voxel, poids initiaux, shape keys faciales et ancrage simple du pied.
 - V17 : séquenceur manuel A/O/E/SIL pour le lip-sync.
-- V18 : snapping IK/FK sur le rig standard, import de fichiers BVH existants et préréglages de rendu.
+- V18 : snapping IK/FK, import BVH existant et préréglages de rendu.
+- V19 : pivots talon/plante/pointe avec propriétés animables ; animation d'ouverture de bouche depuis l'amplitude d'un WAV PCM 16 bits.
 
 ## Ordre de travail
 
@@ -30,10 +31,11 @@ Aucune bibliothèque Python tierce n'est requise. Le script ne télécharge pas 
 4. V16 : générer le corps fusionné et les expressions.
 5. V17 : saisir les phonèmes manuellement.
 6. V18 : utiliser le snapping, importer au besoin un BVH et choisir le préréglage de rendu.
+7. V19 : installer le foot roll après création du rig ; générer éventuellement une enveloppe de bouche depuis un WAV puis corriger les visèmes à la main.
 
 ## Limites connues
 
-Les poids V16 nécessitent une retouche manuelle et la tête reste séparée. V17 ne reconnaît pas la parole et n'aligne pas automatiquement les phonèmes sur l'audio. Le snapping V18 dépend du rig V13–V15 et doit être vérifié après chaque bascule. L'import BVH ne fait pas de retargeting automatique et ne capture pas par caméra. Les doigts ne disposent pas d'un maillage de main skinné. Le pied n'a pas de déroulé complet talon/plante/pointe. Il n'y a pas de génération IA locale intégrée.
+Les poids V16 nécessitent une retouche manuelle et la tête reste séparée. V17 ne reconnaît pas la parole et n'aligne pas automatiquement les phonèmes. V19 ne fait qu'une ouverture de bouche basée sur l'amplitude : il ne reconnaît pas les phonèmes. Le snapping V18 dépend du rig V13–V15 et doit être vérifié. L'import BVH ne fait pas de retargeting automatique. Les doigts ne disposent pas d'un maillage de main skinné. Il n'y a pas de capture caméra ni de génération IA locale intégrée.
 
 ## Configuration modeste
 
@@ -41,7 +43,7 @@ Pour 8 Go de RAM et Intel UHD : mode Solid, Eevee, textures modestes et prérég
 
 ## Validation honnête
 
-Les extensions V13–V18 n'ont pas été exécutées dans une session Blender réelle pour cette livraison. Elles doivent être testées dans la version installée. Le contrôle de syntaxe Python ne valide pas le comportement de l'API Blender.
+Les extensions V13–V19 n'ont pas été exécutées dans une session Blender réelle pour cette livraison. Elles doivent être testées dans la version installée. Le contrôle de syntaxe Python ne valide pas le comportement de l'API Blender.
 
 ## Guides
 
@@ -49,6 +51,7 @@ Les extensions V13–V18 n'ont pas été exécutées dans une session Blender r�
 - docs/V16_MAILLAGE_VISAGE_CONTACTS.md
 - docs/V17_LIPSYNC_MANUEL.md
 - docs/V18_OUTILS_PRODUCTION.md
+- docs/V19_PIED_AUDIO.md
 - docs/PLAN_COMPLETUDE.md
 
 Licence MIT.
