@@ -23,6 +23,6 @@
 | Tests Blender réels | À faire |
 
 ## État réel
-Le dépôt fournit des prototypes V13–V20, un installateur et des guides. Le retargeting V20 est un transfert initial par noms et Copy Rotation, pas un retargeter universel. L'audio V19 anime l'ouverture selon l'amplitude, pas les phonèmes. Le maillage, les poids, les mains, le visage et la compatibilité doivent être validés et complétés.
+Le dépôt fournit des prototypes V13–V21 et un installateur corrigé. Le retargeting V20 est un transfert initial par noms et Copy Rotation, pas un retargeter universel. L'audio V19 anime l'ouverture selon l'amplitude, pas les phonèmes. Le maillage, les poids, les mains, le visage et la compatibilité doivent être validés et complétés.
 
 Ne pas annoncer le projet comme production-ready avant tests réels dans Blender. Sauvegarder le fichier .blend avant les opérations. Sur 8 Go RAM / Intel UHD, commencer avec Eevee et Brouillon.
