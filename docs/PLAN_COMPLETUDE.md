@@ -1,20 +1,20 @@
-# Feuille de route — état après V19
+# Feuille de route — état après V20
 
 | Domaine | État |
 |---|---|
 | Interface française avec boutons | Prototype |
 | Scène, mannequin et rig IK | V13 prototype |
 | Contrôleurs IK bras | V14 |
-| Curseurs IK/FK | V15 |
-| Snapping IK/FK | V18, non validé dans Blender |
-| Foot roll talon/plante/pointe | V19, pivots pilotés par drivers, à valider |
+| Curseurs et snapping IK/FK | V15/V18, à valider |
+| Foot roll talon/plante/pointe | V19, pivots et drivers, à valider |
 | Fusion voxel et poids initiaux | V16, retouches manuelles |
 | Shape keys faciales | V16, basiques |
 | Lip-sync manuel A/O/E/SIL | V17 |
-| Ouverture de bouche depuis amplitude WAV | V19, pas de reconnaissance phonétique |
-| Lip-sync automatique phonème par phonème | Non intégré |
-| Import BVH | V18, import seulement |
-| Retargeting BVH vers AS13 | Manuel / à faire |
+| Ouverture de bouche depuis WAV | V19, amplitude seulement |
+| Reconnaissance phonétique automatique | Non intégrée |
+| Import BVH | V18 |
+| Retargeting BVH par noms | V20, rotations locales sans correction de repos |
+| Root motion et adaptation des proportions | À faire |
 | Capture de mouvement caméra | Non intégrée |
 | Main skinnée complète | À faire |
 | TTS Windows hors ligne | Script facultatif SAPI |
@@ -23,6 +23,6 @@
 | Tests Blender réels | À faire |
 
 ## État réel
-Le dépôt contient des prototypes V13–V19, un installateur Windows et des guides. Le pied V19 ajoute des pivots de déroulé ; l'audio V19 produit seulement une enveloppe d'ouverture de bouche, sans reconnaissance des phonèmes. Le maillage et les poids restent à corriger. Le retargeting, la main complète, la capture caméra et les tests réels restent à faire.
+Le dépôt fournit des prototypes V13–V20, un installateur et des guides. Le retargeting V20 est un transfert initial par noms et Copy Rotation, pas un retargeter universel. L'audio V19 anime l'ouverture selon l'amplitude, pas les phonèmes. Le maillage, les poids, les mains, le visage et la compatibilité doivent être validés et complétés.
 
-Ce projet ne doit pas être annoncé comme production-ready avant validation dans Blender. Sauvegarder le .blend avant toute opération. Sur 8 Go RAM / Intel UHD, commencer avec Eevee et le préréglage Brouillon.
+Ne pas annoncer le projet comme production-ready avant tests réels dans Blender. Sauvegarder le fichier .blend avant les opérations. Sur 8 Go RAM / Intel UHD, commencer avec Eevee et Brouillon.
