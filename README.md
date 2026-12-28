@@ -1,15 +1,26 @@
 # Blender Animation Studio — V21
 
-Boîte à outils pédagogique Blender en français, conçue pour un flux local hors ligne après installation initiale. Aucun service cloud, abonnement ou paquet Python tiers requis. Ce dépôt n'est pas un logiciel de production certifié.
+Boîte à outils pédagogique Blender en français, conçue pour un flux local hors ligne après installation initiale. Aucun service cloud, abonnement ou paquet Python tiers requis.
 
-## Installation Windows
+## Installation Windows en un clic
 
-Installer Blender, décompresser le dépôt puis ouvrir PowerShell dans son dossier :
+1. Télécharge le dépôt complet en ZIP et extrais-le.
+2. Ouvre le dossier extrait.
+3. Double-clique sur `INSTALLER_CLIC.bat`.
+4. Si Blender est absent, l'installateur tente de le récupérer depuis le catalogue officiel Windows via `winget`. Si winget est indisponible, il ouvre la page officielle Blender.
+5. À la fin, ouvre Blender et active les modules V13 à V21 dans Preferences > Add-ons.
 
-    Set-ExecutionPolicy -Scope Process Bypass
-    .\scripts\install_windows.ps1
+Le journal d'installation est enregistré dans `%USERPROFILE%\AnimationStudio\logs\installation.log`.
 
-Le script copie V13 à V21 dans les dossiers Add-ons classiques des versions Blender détectées. Active les neuf extensions dans Blender. Voir docs/INSTALLATION_HORS_LIGNE.md.
+## Dépendances et services
+
+- **Blender** : installé automatiquement si absent, via le paquet `BlenderFoundation.Blender` de winget. Une connexion Internet est nécessaire uniquement pour ce premier téléchargement.
+- **Python** : celui fourni avec Blender est utilisé. Pas besoin d'installer Python séparément.
+- **Modules Python tiers** : aucun requis.
+- **Synthèse vocale** : utilise les voix SAPI déjà présentes dans Windows ; aucune API payante ou service cloud.
+- **Audio WAV et BVH** : fichiers locaux fournis par l'utilisateur ; pas de service externe.
+- **Git** : facultatif, non nécessaire pour installer ou utiliser le projet.
+- Après installation et téléchargement des fichiers nécessaires, le flux de travail est local. L'installateur n'installe pas de codecs, banques de sons ou modèles IA supplémentaires.
 
 ## Modules
 
