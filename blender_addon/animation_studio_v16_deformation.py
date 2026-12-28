@@ -66,6 +66,8 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
     )
 
     def execute(self, context):
+        if context.object and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
         rig = bpy.data.objects.get("AS13_Rig")
         if not rig or rig.type != 'ARMATURE':
             self.report({'WARNING'}, "Rig AS13_Rig introuvable.")
@@ -79,6 +81,9 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
         )
         sources = [bpy.data.objects.get(name) for name in source_names]
         sources = [obj for obj in sources if obj and obj.type == 'MESH']
+        if any(obj.data is None for obj in sources):
+            self.report({'ERROR'}, "Une pièce du mannequin ne possède pas de maillage valide.")
+            return {'CANCELLED'}
         if len(sources) < 10:
             self.report({'WARNING'}, "Mannequin V13 incomplet. Recrée-le avant la fusion.")
             return {'CANCELLED'}
