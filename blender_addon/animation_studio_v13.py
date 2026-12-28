@@ -79,10 +79,26 @@ class AS13_OT_scene(bpy.types.Operator):
 class AS13_OT_proxy(bpy.types.Operator):
     bl_idname="as13.create_proxy"; bl_label="Créer le mannequin"; bl_options={'REGISTER','UNDO'}
     def execute(self,context):
-        remove_named("AS13_Rig")
-        for n in list(PARTS): remove_named(n)
+        # Nettoyer les objets générés par les versions précédentes.
+        for name in (
+            "AS16_Corps_Skinned", "AS13_Rig",
+            "AS13_Foot_CTRL.L", "AS13_Foot_CTRL.R",
+            "AS13_Knee_POLE.L", "AS13_Knee_POLE.R",
+            "AS16_Ancre_L", "AS16_Ancre_R",
+        ):
+            remove_named(name)
+        for obj in list(bpy.data.objects):
+            if obj.name.startswith(("AS19_Heel_", "AS19_Ball_", "AS19_Toe_")):
+                remove_named(obj.name)
+        for n in list(PARTS):
+            remove_named(n)
         for name,(_bone,loc,scale) in PARTS.items():
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,location=loc)
+            is_head = name == "AS13_Tete"
+            bpy.ops.mesh.primitive_uv_sphere_add(
+                segments=32 if is_head else 16,
+                ring_count=20 if is_head else 8,
+                location=loc
+            )
             ob=context.object; ob.name=name; ob.scale=scale
             bpy.ops.object.shade_smooth()
         self.report({'INFO'},"Mannequin segmenté créé.")
@@ -113,6 +129,8 @@ class AS13_OT_rig(bpy.types.Operator):
         arm.show_in_front=True; ad.display_type='OCTAHEDRAL'
         # Pieds contrôleurs et pôles de genou : objets Empty faciles à sélectionner.
         for side,x in (("L",-0.17),("R",0.17)):
+            remove_named("AS13_Foot_CTRL."+side)
+            remove_named("AS13_Knee_POLE."+side)
             target=bpy.data.objects.new("AS13_Foot_CTRL."+side,None)
             collection(context).objects.link(target); target.empty_display_type='CUBE'
             target.empty_display_size=0.18; target.location=(x,-0.02,0.10)
