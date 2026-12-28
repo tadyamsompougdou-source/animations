@@ -106,24 +106,38 @@ CLASSES = (AS17_OT_key_phonemes, AS17_PT_panel)
 
 def register():
     for cls in CLASSES:
-        bpy.utils.register_class(cls)
-    bpy.types.Scene.as17_phoneme_sequence = StringProperty(
-        name="Séquence phonétique", default="A O E A SIL O"
-    )
-    bpy.types.Scene.as17_start_frame = IntProperty(
-        name="Image de départ", default=1, min=1
-    )
-    bpy.types.Scene.as17_frames_per_phoneme = IntProperty(
-        name="Images par phonème", default=4, min=1, max=60
-    )
+        try:
+            bpy.utils.register_class(cls)
+        except ValueError:
+            # Permet le rechargement du module sans bloquer Blender.
+            pass
+    if not hasattr(bpy.types.Scene, "as17_phoneme_sequence"):
+        bpy.types.Scene.as17_phoneme_sequence = StringProperty(
+            name="Séquence phonétique", default="A O E A SIL O"
+        )
+    if not hasattr(bpy.types.Scene, "as17_start_frame"):
+        bpy.types.Scene.as17_start_frame = IntProperty(
+            name="Image de départ", default=1, min=1
+        )
+    if not hasattr(bpy.types.Scene, "as17_frames_per_phoneme"):
+        bpy.types.Scene.as17_frames_per_phoneme = IntProperty(
+            name="Images par phonème", default=4, min=1, max=60
+        )
 
 
 def unregister():
-    del bpy.types.Scene.as17_phoneme_sequence
-    del bpy.types.Scene.as17_start_frame
-    del bpy.types.Scene.as17_frames_per_phoneme
+    for name in (
+        "as17_phoneme_sequence",
+        "as17_start_frame",
+        "as17_frames_per_phoneme",
+    ):
+        if hasattr(bpy.types.Scene, name):
+            delattr(bpy.types.Scene, name)
     for cls in reversed(CLASSES):
-        bpy.utils.unregister_class(cls)
+        try:
+            bpy.utils.unregister_class(cls)
+        except RuntimeError:
+            pass
 
 
 if __name__ == "__main__":
