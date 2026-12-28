@@ -8,7 +8,7 @@
     Set-ExecutionPolicy -Scope Process Bypass
     .\scripts\install_windows.ps1
 
-Le script prépare %USERPROFILE%\AnimationStudio et copie les modules V13 à V20 dans les dossiers Add-ons classiques des versions Blender détectées. Il n'installe pas Blender lui-même, ne télécharge aucun paquet et ne requiert aucune dépendance Python tierce.
+Le script prépare %USERPROFILE%\AnimationStudio et copie les modules V13 à V21 dans les dossiers Add-ons classiques des versions Blender détectées. Il n'installe pas Blender lui-même, ne télécharge aucun paquet et ne requiert aucune dépendance Python tierce.
 
 Dans Blender, activer les huit extensions V13 à V20. Certaines versions récentes utilisent un système d'extensions différent ; dans ce cas, le chemin classique scripts/addons peut nécessiter une installation manuelle.
 
