@@ -3,8 +3,16 @@
 ## Mission
 Assister un flux d'animation Blender local, en français, via des panneaux et boutons. Aucun service cloud, abonnement ou paquet tiers requis.
 
-## Installation
-Sous Windows, exécuter scripts/install_windows.ps1 après installation initiale de Blender. Le script copie les modules V13 à V21 dans les dossiers Add-ons classiques détectés.
+## Installation Windows
+Télécharger et extraire le dépôt, puis double-cliquer sur `INSTALLER_CLIC.bat`. Le lanceur exécute l'installateur PowerShell avec une politique limitée au processus. Si Blender est absent, le script tente une installation via winget depuis le catalogue Windows. Si winget est indisponible, il ouvre le site officiel Blender et indique la marche à suivre.
+
+## Dépendances
+- Blender : requis ; installation automatique si winget est disponible.
+- Python : fourni avec Blender, aucune installation séparée.
+- Dépendances Python tierces : aucune.
+- TTS : voix SAPI locales de Windows, facultatif.
+- Git : facultatif.
+- Internet : requis seulement pour télécharger Blender ou le ZIP initial ; utilisation ensuite locale.
 
 ## Flux
 1. V13 : scène, mannequin, rig IK jambes.
@@ -16,12 +24,6 @@ Sous Windows, exécuter scripts/install_windows.ps1 après installation initiale
 7. V19 : pivots de pied et ouverture de bouche par enveloppe WAV.
 8. V20 : retargeting initial d'une armature BVH sélectionnée vers AS13.
 9. V21 : curseurs de shape keys faciales et insertion d'images-clés groupées.
-
-## Retargeting V20
-Importer le BVH avec V18. Sélectionner l'armature importée et la rendre active, puis lancer le bouton V20. La correspondance s'effectue par noms normalisés et alias courants. Retirer les contraintes V20 avec le bouton dédié si nécessaire.
-
-## Commandes faciales V21
-Après création des shape keys par V16, utiliser les curseurs du panneau V21 à chaque frame puis « Insérer les clés du visage ». La remise à zéro ne supprime pas les clés déjà posées.
 
 ## Limites
 - V20 ne calcule pas les offsets de pose de repos, les proportions ni le root motion ; correction manuelle nécessaire.
