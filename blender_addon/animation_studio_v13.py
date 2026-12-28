@@ -59,11 +59,14 @@ class AS13_OT_scene(bpy.types.Operator):
         if not bpy.data.objects.get("AS13_Sol"):
             bpy.ops.mesh.primitive_plane_add(size=12)
             context.object.name = "AS13_Sol"
-        if not bpy.data.objects.get("AS13_Camera"):
+        cam = bpy.data.objects.get("AS13_Camera")
+        if not cam:
             data = bpy.data.cameras.new("AS13_Camera")
-            cam = bpy.data.objects.new("AS13_Camera", data); col.objects.link(cam)
+            cam = bpy.data.objects.new("AS13_Camera", data)
+            col.objects.link(cam)
             cam.location = (6,-9,4.8)
             cam.rotation_euler = (Vector((0,0,1.2))-cam.location).to_track_quat('-Z','Y').to_euler()
+        if cam.type == 'CAMERA' and not context.scene.camera:
             context.scene.camera = cam
         if not bpy.data.objects.get("AS13_Lumiere"):
             data = bpy.data.lights.new("AS13_Lumiere",'AREA')
@@ -79,6 +82,8 @@ class AS13_OT_scene(bpy.types.Operator):
 class AS13_OT_proxy(bpy.types.Operator):
     bl_idname="as13.create_proxy"; bl_label="Créer le mannequin"; bl_options={'REGISTER','UNDO'}
     def execute(self,context):
+        if context.object and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
         # Nettoyer les objets générés par les versions précédentes.
         for name in (
             "AS16_Corps_Skinned", "AS13_Rig",
@@ -112,6 +117,8 @@ class AS13_OT_proxy(bpy.types.Operator):
 class AS13_OT_rig(bpy.types.Operator):
     bl_idname="as13.create_rig"; bl_label="Créer le rig IK"; bl_options={'REGISTER','UNDO'}
     def execute(self,context):
+        if context.object and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
         if not all(bpy.data.objects.get(n) for n in PARTS):
             self.report({'WARNING'},"Crée d'abord le mannequin."); return {'CANCELLED'}
         remove_named("AS13_Rig")
