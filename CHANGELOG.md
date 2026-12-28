@@ -1,4 +1,4 @@
-# Journal des versions
+# Journal des versions\n\n## V21.0 — commandes faciales manuelles\n- Curseurs des shape keys V16 existantes.\n- Insertion groupée des images-clés à la frame courante et remise à zéro.\n- README, Skill, installateur et guide actualisés.\n
 
 ## V20.0 — retargeting BVH initial (prototype non validé)
 - Correspondance par noms normalisés et alias usuels.
