@@ -32,3 +32,10 @@ Pour Windows 11, 8 Go RAM et Intel UHD : utilise Eevee, Solid, textures modestes
 - `examples/` : fiche de plan d'animation.
 
 Licence MIT.
+
+
+## Extension V14 — contrôleurs des bras
+
+Le fichier facultatif `blender_addon/animation_studio_v14_controls.py` ajoute des contrôleurs IK de mains et des pôles de coudes au rig V13. Installe et active V13 en premier, crée le rig, puis installe/active V14 et utilise le panneau **Studio Anim**. Guide : [docs/V14_CONTROLES_BRAS.md](docs/V14_CONTROLES_BRAS.md).
+
+V14 reste expérimental : les propriétés de rotation des pieds ne constituent pas un système de foot roll, et il n'y a pas encore de bascule IK/FK ni de skinning organique. Le code n'a pas été validé dans une session Blender réelle.
