@@ -61,7 +61,7 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     voxel_size: bpy.props.FloatProperty(
-        name="Taille voxel", default=0.035, min=0.01, max=0.12,
+        name="Taille voxel", default=0.07, min=0.01, max=0.12,
         description="Plus petit = plus détaillé mais plus lourd"
     )
 
