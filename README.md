@@ -12,6 +12,12 @@ Boîte à outils pédagogique Blender en français, conçue pour un flux local h
 
 Le journal d'installation est enregistré dans `%USERPROFILE%\AnimationStudio\logs\installation.log`.
 
+## Assistant central Animation Studio
+
+Le module `animation_studio_assistant.py` ajoute un panneau **Assistant Animation Studio** dans `Vue 3D > Barre latérale > Studio Anim`. Il rassemble les commandes principales des modules V13 à V21 : création de scène et mannequin, fusion du corps, rig et contrôleurs, blocking, phonèmes, animation faciale, audio WAV, import BVH, retargeting et rendu. Les modules V13 à V21 restent installés séparément ; l'assistant central les pilote sans les remplacer.
+
+Après installation, active également **Animation Studio - Assistant central** dans `Édition > Préférences > Extensions/Add-ons` (selon la version de Blender). Si Blender était déjà ouvert pendant l'installation, redémarre-le pour charger le nouveau panneau.
+
 ## Dépendances et services
 
 - **Blender** : installé automatiquement si absent, via le paquet `BlenderFoundation.Blender` de winget. Une connexion Internet est nécessaire uniquement pour ce premier téléchargement.
