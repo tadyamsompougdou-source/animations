@@ -1,31 +1,31 @@
-# Feuille de route — état après V15
+# Feuille de route — état après V16
 
 | Domaine | État |
 |---|---|
 | Interface française avec boutons | Prototype |
 | Préparation scène / caméra / lumière | Basique |
-| Mannequin segmenté | Prototype |
-| Armature pédagogique | Basique |
-| IK jambes + pôles | Prototype V13, à tester |
-| IK bras + pôles | Prototype V14, à tester |
-| Curseurs d'influence IK/FK | Prototype V15, sans snapping |
-| Rotation simple des pieds | Prototype V15, sans pivots talon/plante/pointe |
-| Os de doigts | Générés V15, sans skinning du mannequin |
-| Repères faciaux | V15, non déformants |
-| TTS hors ligne Windows | Script SAPI facultatif, dépend des voix installées |
-| Marche automatique | Blocking seulement |
-| Pieds plantés et verrouillage de contact | À faire |
+| Mannequin segmenté | Prototype V13 |
+| IK jambes et bras | Prototypes V13/V14 |
+| Influence IK/FK | Prototype V15, sans snapping |
+| Rotation de pied | Prototype V15 |
+| Fusion du corps par voxel remesh | Prototype V16 |
+| Pondération du corps | Calcul initial V16, retouches manuelles requises |
+| Shape keys faciales | Prototype V16 |
+| Phonèmes A/O/E | Formes manuelles V16, pas de lip-sync |
+| Ancrage de position du pied | Prototype V16 |
+| Os de doigts | V15, non skinnés à un maillage de main dédié |
+| TTS Windows hors ligne | Script SAPI facultatif, dépend des voix installées |
+| Skinning de qualité production | À perfectionner |
+| Tête intégrée au maillage et déformations faciales cohérentes | À faire |
 | Snapping IK/FK sans saut | À faire |
-| Skinning organique et poids de déformation | À faire |
-| Rig facial déformable | À faire |
-| Lip-sync automatisé | À faire |
+| Foot roll talon/plante/pointe et phases de marche | À faire |
+| Lip-sync audio automatisé | À faire |
 | Capture de mouvement | À faire |
 | Génération IA locale | Non intégrée |
 | Tests automatisés dans Blender | À faire |
-| Paquet d'installation signé | À faire |
 
-## Avant le premier test
+## Avant le premier essai
 
-Le dépôt contient maintenant les prototypes V13–V15 et un script TTS Windows hors ligne. Cela ne signifie pas que toutes les fonctions de production sont terminées. La prochaine étape correcte est un test technique contrôlé dans Blender : installation, création du rig, vérification des contraintes, drivers, contrôleurs et animation sur une copie de scène.
+Le dépôt contient maintenant les prototypes V13–V16. Les nouvelles fonctions V16 doivent encore être testées dans Blender : fusion voxel, pondération, déformations, shape keys et ancrage des pieds. Il faut travailler sur une copie du fichier .blend. Le contrôle syntaxique Python ne valide pas le comportement de l'API Blender.
 
-Les fonctions encore marquées « À faire » nécessitent des développements dédiés et ne doivent pas être présentées comme déjà disponibles.
+Ne pas qualifier ce projet de studio de production complet avant les tests et les fonctions marquées « À faire ».
