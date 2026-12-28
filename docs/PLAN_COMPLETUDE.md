@@ -1,32 +1,28 @@
-# Feuille de route — état après V17
+# Feuille de route — état après V18
 
 | Domaine | État |
 |---|---|
 | Interface française avec boutons | Prototype |
-| Préparation scène / caméra / lumière | Basique |
-| Mannequin segmenté | Prototype V13 |
-| IK jambes et bras | Prototypes V13/V14 |
-| Influence IK/FK | Prototype V15, sans snapping |
-| Rotation de pied | Prototype V15 |
-| Fusion du corps par voxel remesh | Prototype V16 |
-| Pondération du corps | Calcul initial V16, retouches manuelles requises |
-| Shape keys faciales | Prototype V16 |
-| Phonèmes A/O/E | Shape keys manuelles V16 |
-| Blocking labial | Séquenceur V17 A/O/E/SIL, timing manuel |
-| Ancrage de position du pied | Prototype V16 |
-| Os de doigts | V15, non skinnés à un maillage de main dédié |
-| TTS Windows hors ligne | Script SAPI facultatif, dépend des voix installées |
-| Lip-sync automatique à partir de l'audio | À faire |
-| Tête intégrée au maillage et déformations faciales cohérentes | À faire |
-| Skinning de qualité production | À perfectionner |
-| Snapping IK/FK sans saut | À faire |
-| Foot roll talon/plante/pointe et phases de marche | À faire |
-| Capture de mouvement | À faire |
+| Scène, mannequin et rig IK | V13 prototype |
+| Contrôleurs IK bras | V14 |
+| Curseurs IK/FK | V15 |
+| Snapping IK/FK | V18, non validé dans Blender |
+| Rotation simple du pied | V15 |
+| Foot roll talon/plante/pointe | À faire |
+| Fusion voxel et poids initiaux | V16, retouches manuelles |
+| Shape keys faciales | V16, basiques |
+| Lip-sync manuel A/O/E/SIL | V17 |
+| Lip-sync automatique | Non intégré |
+| Import BVH | V18, import seulement |
+| Retargeting BVH vers AS13 | Manuel / à faire |
+| Capture de mouvement caméra | Non intégrée |
+| Main skinnée complète | À faire |
+| TTS Windows hors ligne | Script facultatif SAPI |
+| Préréglages de rendu | V18, basiques |
 | Génération IA locale | Non intégrée |
-| Tests automatisés dans Blender | À faire |
+| Tests Blender réels | À faire |
 
-## Avant le premier essai
+## État réel
+Le dépôt contient un ensemble cohérent de prototypes V13–V18, un installateur Windows et des guides. Il ne peut pas être qualifié de studio de production terminé : poids, expressions, snapping et compatibilité doivent être validés dans Blender. Les fonctions indiquées « à faire » ne sont pas fournies.
 
-Le dépôt contient les prototypes V13–V17. Les nouvelles fonctions V16/V17 doivent être testées dans Blender : fusion voxel, pondération, déformations, shape keys, ancrage et insertion de clés phonétiques. Travaille sur une copie du fichier .blend. Le contrôle syntaxique Python ne valide pas le comportement de l'API Blender.
-
-Ne pas qualifier ce projet de studio de production complet avant les tests et les fonctions marquées « À faire ».
+Sauvegarder le fichier .blend. Construire le rig V13 puis installer V14 à V18. Tester d'abord sur une scène vide et un membre isolé. Sur 8 Go RAM / Intel UHD, commencer avec Eevee et Brouillon.
