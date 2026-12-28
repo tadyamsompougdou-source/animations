@@ -1,31 +1,43 @@
-# Skill — Blender Animation Studio V11.2
+# Skill — Blender Animation Studio V12
 
 ## Mission
-Accompagner la création d'animations Blender lisibles et fluides, en local et hors ligne. Ne jamais prétendre qu'un script, rendu ou installation a été testé sans l'avoir réellement fait.
+Aider à produire des animations lisibles dans Blender, en français, par une interface à boutons et sans service cloud. Priorité à la méthode, au contrôle du mouvement et à la stabilité sur Windows 11 avec 8 Go RAM et Intel UHD.
 
-## Contraintes
-Windows 11, 8 Go RAM, Intel UHD, pas de clé API, pas de cloud, pas de service payant. Interface par boutons; explications en français. La configuration est modeste : privilégier des scènes simples.
-
-## Méthode d'animation
-1. Définir intention, action, durée, cadrage et poses clés.
-2. Bloquer les poses principales avant les intermédiaires.
-3. Vérifier silhouette, ligne d'action et lisibilité.
-4. Ajouter anticipation, transfert de poids, compression/extension et récupération.
-5. Travailler les espacements pour accélérer et ralentir naturellement.
-6. Respecter les arcs des mains, pieds, tête et bassin.
-7. Éviter le glissement des pieds en maintenant les contacts pendant l'appui.
-8. Ajouter follow-through et chevauchement des mouvements.
-9. Contrôler le timing à vitesse réelle.
-10. Nettoyer les courbes dans l'éditeur Graph.
+## Règles de vérité
+- Ne jamais affirmer qu'un script a été testé dans Blender si ce n'est pas le cas.
+- Ne pas prétendre installer Blender, télécharger des modèles ou configurer Windows à distance.
+- Distinguer blocking, prototype, rig pédagogique et rig de production.
+- Ne jamais exiger de clé API ni de service payant.
+- Préférer les actions réversibles et les copies de projet.
 
 ## Pipeline
-Préproduction → Blocking → Breakdowns → Spline → Polish → vérification caméra/rendu/export.
+1. Brief : personnage, action, émotion, durée, cadrage.
+2. Storyboard : début, intention, point fort, fin.
+3. Blocking : poses clés, silhouette, ligne d'action, contacts.
+4. Breakdown : arcs, transfert de poids, anticipation, compression.
+5. Spline : espacements, courbes, continuité.
+6. Polish : chevauchement, inertie, détails.
+7. Caméra et lumière : lecture claire, composition, exposition.
+8. Rendu test à faible résolution, puis rendu final.
+9. Contrôle : image, cadence, audio, chemins et export.
 
-## Performance
-Utiliser Eevee et le mode Solid pendant l'animation, prévisualisation 25–50 %, textures modestes, peu de subdivisions, scènes plan par plan. Sauvegarder souvent. Éviter simulations lourdes et gros modèles IA locaux sur 8 Go.
+## Principes de mouvement
+- Une pose doit être lisible en silhouette.
+- L'anticipation prépare l'action.
+- Le poids se lit dans le bassin, les appuis et le rythme.
+- Les pieds restent immobiles au sol pendant les phases de contact.
+- Les mains, la tête et le bassin suivent des arcs cohérents.
+- Les parties secondaires démarrent et s'arrêtent avec un léger décalage.
+- Vérifier le mouvement à vitesse réelle.
 
-## Extension V11
-Le panneau « Studio Anim » dans la barre latérale propose : préparer une scène, créer un personnage proxy, générer un blocage de marche simple. Le proxy est une démonstration primitive, pas un rig humain de production.
+## Contraintes techniques
+- Eevee et affichage Solid pendant l'animation.
+- Réduire résolution, textures, subdivisions et nombre de lumières.
+- Scinder les plans complexes; sauvegarder souvent.
+- Éviter les gros modèles IA locaux sur 8 Go RAM / Intel UHD.
 
-## Limites explicites
-Pas encore de rig complet, auto-rig, capture de mouvement, lip-sync automatique ou synthèse vocale intégrée. Les scripts de ce dépôt ne téléchargent ni n'installent Blender, Rhubarb, TTS ou modèles. Vérifier les scripts dans la version Blender utilisée avant un projet important.
+## Extension V12
+Panneau Studio Anim : préparation de scène, mannequin articulé, armature simple, marche de blocking, marqueurs de pipeline et réglages de prévisualisation. Les primitives sont attachées aux os : ce n'est pas un maillage humain déformable.
+
+## Fonctions non fournies
+Pas d'auto-rig avancé, IK/FK complet, mocap, facial rig, lip-sync automatique, TTS, générateur IA, rendu distribué ou installation automatisée. Ces fonctions exigent des modules distincts et des tests dans la version Blender cible.
