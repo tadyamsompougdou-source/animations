@@ -1,18 +1,28 @@
 # Journal des versions
 
+## V15.0 — commandes avancées (prototype)
+- Ajout de curseurs d'influence IK/FK pour les bras et les jambes.
+- Ajout d'une rotation simple du pied pilotée par propriété.
+- Ajout d'os de doigts dans l'armature.
+- Ajout de repères faciaux non déformants.
+- Ajout d'un script TTS hors ligne Windows basé sur les voix SAPI installées.
+- Mise à jour de l'installateur Windows, du README, du Skill et des guides.
+
+## V14.0 — contrôleurs des bras
+- Contrôleurs IK de mains et pôles de coudes.
+- Guide d'installation et de limites.
+
+## V13.0 — rig pédagogique
+- IK jambes et pôles de genou.
+- Blocking de marche et commandes de prévisualisation.
+
 ## V12.0
-- Nouvelle extension autonome `animation_studio_v12.py`.
 - Préparation d'une scène légère.
-- Création d'un mannequin de primitives.
-- Génération d'une armature pédagogique et attachement des primitives aux os.
-- Blocking de marche simple.
-- Marqueurs de pipeline et réglages de prévisualisation.
-- Guides animation, rig, rendu, installation hors ligne et dépannage.
-- Script de contrôle statique Python.
+- Création d'un mannequin de primitives et d'une armature pédagogique.
+- Blocking de marche, marqueurs de pipeline et guides.
 
 ## V11.2
 - Première base de l'extension, des scripts Windows et de la documentation matérielle.
-- Prototype de mannequin et de marche simple.
 
 ## Limites de validation
-Les extensions ne sont pas exécutées dans Blender dans le cadre de ces commits. Le script `check_python.py` contrôle seulement la syntaxe Python et ne remplace pas un test dans Blender.
+Les extensions n'ont pas été exécutées dans Blender dans le cadre de ces commits. Le script `check_python.py` contrôle seulement la syntaxe Python et ne remplace pas un test dans Blender.
