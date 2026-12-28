@@ -105,6 +105,9 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
         bpy.ops.object.join()
         body = context.object
         body.name = "AS16_Corps_Skinned"
+        # Appliquer l'échelle de l'objet pour que la taille voxel soit exprimée
+        # dans des unités cohérentes sur les trois axes.
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 
         # Voxel remesh soude les intersections des volumes pour obtenir une
         # surface continue de départ. Le maillage obtenu reste pédagogique.
