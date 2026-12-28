@@ -1,35 +1,34 @@
-# Blender Animation Studio — V12 (local)
+# Blender Animation Studio — V13
 
-Studio Blender léger, interface française et flux hors ligne. Extension expérimentale, guides de production et contrôles pour Windows.
+Projet local en français pour apprendre et préparer des animations dans Blender. Fonctionne sans clé API ni service cloud une fois Blender et le dépôt disponibles localement.
 
-## Installation rapide
-1. Installe Blender depuis un installateur officiel téléchargé à l'avance; conserve-le pour le mode hors ligne.
-2. Dans Blender : **Édition → Préférences → Extensions / Add-ons → Installer depuis le disque**.
-3. Sélectionne `blender_addon/animation_studio_v12.py`, active l'extension.
-4. Dans la Vue 3D, touche **N** → onglet **Studio Anim**.
+## Installer
+Dans Blender, ouvre **Édition → Préférences → Extensions/Add-ons → Installer depuis le disque**, sélectionne `blender_addon/animation_studio_v13.py`, active l'extension. Dans la Vue 3D, touche **N** puis **Studio Anim**.
 
-## Outils V12
-- Préparer une scène légère (sol, caméra, lumière, Eevee).
-- Créer un mannequin articulé de démonstration.
-- Créer une armature simple et lier les pièces par os.
-- Générer un cycle de marche de blocking.
-- Poser des marqueurs de pipeline sur la timeline.
-- Régler une prévisualisation légère.
+## Fonctions disponibles
+- Préparer une scène légère avec sol, caméra, lumière et moteur Eevee.
+- Créer un mannequin segmenté de primitives.
+- Créer une armature de démonstration.
+- Ajouter des contrôleurs IK de pieds et des pôles de genou.
+- Générer un blocking de marche simple.
+- Ajouter des marqueurs de pipeline et des réglages de prévisualisation.
+- Guides en français pour l'animation, le rig, le rendu, le dépannage et l'utilisation hors ligne.
 
-## Contenu
-- `blender_addon/` : extensions V11 et V12.
-- `scripts/` : diagnostic Windows et contrôle statique Python.
-- `docs/` : installation hors ligne, animation fluide, rig, rendu.
-- `examples/` : fiche de plan vierge.
-- `SKILL.md` : méthode de travail.
+## Quelle version installer ?
+- V13 : prototype IK jambes et contrôleurs.
+- V12 : version précédente avec outils de blocking.
+- V11 : première base.
 
-## Limites importantes
-Le rig V12 est **pédagogique et minimal** : pas d'auto-rig professionnel, contrôleurs IK/FK complets, skinning d'un maillage organique, mocap, facial rig, lip-sync ou TTS. Les pièces sont des primitives attachées aux os. Aucun script n'installe Blender ni ne télécharge de modèles. Le code n'a pas été exécuté dans Blender ici : teste-le sur une copie de fichier avant usage sérieux.
+## Limites
+V13 n'est pas un studio de production complet. Les volumes sont des primitives rigides, sans skinning organique. Le rig ne fournit pas encore IK/FK commutable, contrôleurs complets du pied, rig des doigts, facial rig, lip-sync, TTS, mocap ou génération IA. Le cycle de marche est un blocking à corriger. Le code n'a pas été exécuté dans Blender lors de la publication : teste-le dans une copie de scène et signale les erreurs avec la version exacte de Blender.
 
-## Configuration 8 Go / Intel UHD
-Privilégie Eevee, affichage Solid, prévisualisation 25–50 %, textures modestes, subdivisions faibles et scènes simples. Les performances dépendent de la génération exacte du GPU et du processeur. 8 Go est une configuration contrainte, pas une garantie de fluidité.
+## Configuration modeste
+Pour Windows 11, 8 Go RAM et Intel UHD : utilise Eevee, Solid, textures modestes, peu de subdivisions et une prévisualisation à 25–35 %. Les performances restent limitées et dépendent de la génération matérielle.
 
-## Sécurité
-Travaille sur des copies, sauvegarde en `.blend`, organise les médias dans le dossier du projet et vérifie les chemins avant rendu. Aucun script du dépôt ne supprime de fichiers utilisateur.
+## Dossiers
+- `blender_addon/` : extensions V11, V12 et V13.
+- `docs/` : guides et feuille de route.
+- `scripts/` : contrôles statiques et diagnostic Windows.
+- `examples/` : fiche de plan d'animation.
 
-Licence : MIT (voir `LICENSE`).
+Licence MIT.
