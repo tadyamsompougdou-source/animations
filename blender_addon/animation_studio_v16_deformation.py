@@ -83,18 +83,15 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
             self.report({'WARNING'}, "Mannequin V13 incomplet. Recrée-le avant la fusion.")
             return {'CANCELLED'}
 
-        existing = bpy.data.objects.get("AS16_Corps_Skinned")
-        if existing:
-            bpy.data.objects.remove(existing, do_unlink=True)
-
+        # Construire une nouvelle version temporaire sans détruire le dernier
+        # corps valide : en cas d'échec, l'utilisateur conserve son résultat.
         duplicates = []
         for source in sources:
-            dup = source.copy()
-            dup.data = source.data.copy()
+            dup = bpy.data.objects.new(source.name + "_AS16_TMP", source.data.copy())
             collection(context).objects.link(dup)
-            world = source.matrix_world.copy()
-            dup.parent = None
-            dup.matrix_world = world
+            dup.matrix_world = source.matrix_world.copy()
+            dup.hide_set(False)
+            dup.hide_render = False
             duplicates.append(dup)
 
         bpy.ops.object.select_all(action='DESELECT')
@@ -102,9 +99,16 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
             obj.select_set(True)
         active = duplicates[0]
         context.view_layer.objects.active = active
-        bpy.ops.object.join()
+        try:
+            bpy.ops.object.join()
+        except Exception as exc:
+            for obj in duplicates:
+                if obj.name in bpy.data.objects:
+                    bpy.data.objects.remove(obj, do_unlink=True)
+            self.report({'ERROR'}, "Assemblage des pièces impossible : " + str(exc))
+            return {'CANCELLED'}
         body = context.object
-        body.name = "AS16_Corps_Skinned"
+        body.name = "AS16_Corps_Skinned_TEMP"
         # Appliquer l'échelle de l'objet pour que la taille voxel soit exprimée
         # dans des unités cohérentes sur les trois axes.
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
@@ -143,9 +147,6 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
         arm_mod.object = rig
         arm_mod.use_vertex_groups = True
         arm_mod.use_bone_envelopes = False
-        for source in sources:
-            source.hide_set(True)
-            source.hide_render = True
         # Vérifier qu'un groupe de sommets a bien été créé pour chaque os
         # et qu'au moins un sommet est effectivement pondéré.
         weighted_vertices = sum(
@@ -155,6 +156,14 @@ class AS16_OT_skin_proxy(bpy.types.Operator):
             bpy.data.objects.remove(body, do_unlink=True)
             self.report({'ERROR'}, "Aucun poids valide n'a été généré. Le corps fusionné a été annulé.")
             return {'CANCELLED'}
+
+        previous = bpy.data.objects.get("AS16_Corps_Skinned")
+        if previous and previous != body:
+            bpy.data.objects.remove(previous, do_unlink=True)
+        body.name = "AS16_Corps_Skinned"
+        for source in sources:
+            source.hide_set(True)
+            source.hide_render = True
 
         body["AS16_Skinned"] = True
         body["AS16_WeightedVertices"] = weighted_vertices
