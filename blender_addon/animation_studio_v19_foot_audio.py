@@ -142,49 +142,58 @@ class AS19_OT_audio_jaw(bpy.types.Operator):
             return {'CANCELLED'}
 
         try:
-            audio = wave.open(self.filepath, 'rb')
-            if audio.getcomptype() != 'NONE' or audio.getsampwidth() != 2:
-                audio.close()
-                self.report({'ERROR'}, "Format requis : WAV PCM non compressé, 16 bits.")
-                return {'CANCELLED'}
-            rate = audio.getframerate()
-            channels = audio.getnchannels()
-            total = audio.getnframes()
-            if rate <= 0 or channels <= 0 or total <= 0:
-                audio.close()
-                self.report({'ERROR'}, "Fichier audio vide ou invalide.")
-                return {'CANCELLED'}
-            fps = context.scene.render.fps / context.scene.render.fps_base
-            samples_per_frame = max(1, int(round(rate / fps)))
-            frame = self.start_frame
-            keyed = 0
-            while True:
-                raw = audio.readframes(samples_per_frame)
-                if not raw:
-                    break
-                count = len(raw) // 2
-                samples = struct.unpack("<" + "h" * count, raw)
-                if channels > 1:
-                    mono = [sum(samples[i:i + channels]) / channels for i in range(0, count, channels)]
-                else:
-                    mono = samples
-                if mono:
-                    rms = math.sqrt(sum((sample / 32768.0) ** 2 for sample in mono) / len(mono))
-                else:
-                    rms = 0.0
-                value = max(0.0, min(1.0, (rms - self.threshold) * self.gain))
-                mouth.value = value
-                mouth.keyframe_insert(data_path="value", frame=frame, group="Lip-sync amplitude WAV")
-                frame += 1
-                keyed += 1
-            audio.close()
+            # Lire et valider tout le fichier avant de créer des clés :
+            # un WAV invalide ne laisse ainsi pas une animation partielle.
+            values = []
+            with wave.open(self.filepath, 'rb') as audio:
+                if audio.getcomptype() != 'NONE' or audio.getsampwidth() != 2:
+                    self.report({'ERROR'}, "Format requis : WAV PCM non compressé, 16 bits.")
+                    return {'CANCELLED'}
+                rate = audio.getframerate()
+                channels = audio.getnchannels()
+                total = audio.getnframes()
+                if rate <= 0 or channels <= 0 or total <= 0:
+                    self.report({'ERROR'}, "Fichier audio vide ou invalide.")
+                    return {'CANCELLED'}
+                fps_base = context.scene.render.fps_base
+                fps = context.scene.render.fps / fps_base if fps_base else 0.0
+                if fps <= 0:
+                    self.report({'ERROR'}, "La fréquence d'images de la scène est invalide.")
+                    return {'CANCELLED'}
+                samples_per_frame = max(1, int(round(rate / fps)))
+                while True:
+                    raw = audio.readframes(samples_per_frame)
+                    if not raw:
+                        break
+                    count = len(raw) // 2
+                    samples = struct.unpack("<" + "h" * count, raw)
+                    if channels > 1:
+                        mono = [
+                            sum(samples[i:i + channels]) / channels
+                            for i in range(0, count, channels)
+                        ]
+                    else:
+                        mono = samples
+                    rms = (
+                        math.sqrt(sum((sample / 32768.0) ** 2 for sample in mono) / len(mono))
+                        if mono else 0.0
+                    )
+                    values.append(max(0.0, min(1.0, (rms - self.threshold) * self.gain)))
         except Exception as exc:
             self.report({'ERROR'}, "Lecture WAV impossible : " + str(exc))
             return {'CANCELLED'}
 
+        keyed = len(values)
         if keyed == 0:
             self.report({'ERROR'}, "Aucun échantillon audio exploitable.")
             return {'CANCELLED'}
+        for offset, value in enumerate(values):
+            mouth.value = value
+            mouth.keyframe_insert(
+                data_path="value",
+                frame=self.start_frame + offset,
+                group="Lip-sync amplitude WAV"
+            )
         scene = context.scene
         scene.frame_start = min(scene.frame_start, self.start_frame)
         scene.frame_end = max(scene.frame_end, self.start_frame + keyed - 1)
