@@ -31,13 +31,20 @@ def _body_skinned():
     if not body or body.type != 'MESH' or not rig:
         return False
     has_modifier = any(
-        modifier.type == 'ARMATURE' and modifier.object == rig
+        modifier.type == 'ARMATURE'
+        and modifier.object == rig
+        and modifier.show_viewport
         for modifier in body.modifiers
     )
-    has_weights = bool(body.vertex_groups) and any(
-        len(vertex.groups) > 0 for vertex in body.data.vertices
-    )
-    return has_modifier and has_weights
+    vertices = body.data.vertices
+    weighted_count = sum(1 for vertex in vertices if len(vertex.groups) > 0)
+    has_weights = bool(vertices) and weighted_count == len(vertices)
+    return has_modifier and body.parent == rig and has_weights
+
+
+def _module_available(module_name, operator_name):
+    namespace = getattr(bpy.ops, module_name, None)
+    return namespace is not None and hasattr(namespace, operator_name)
 
 
 class AS00_OT_check_scene(bpy.types.Operator):
@@ -91,6 +98,32 @@ class AS00_PT_hub(bpy.types.Panel):
         status.label(text="Expressions : " + ("pretes" if _face_ready() else "a creer"),
                      icon='CHECKMARK' if _face_ready() else 'INFO')
         layout.operator("as00.check_scene", icon='VIEWZOOM')
+
+        modules = (
+            ("V13", "as13", "create_proxy"),
+            ("V14", "as14", "add_controls"),
+            ("V15", "as15", "setup_controls"),
+            ("V16", "as16", "skin_proxy"),
+            ("V17", "as17", "key_phonemes"),
+            ("V18", "as18", "import_bvh"),
+            ("V19", "as19", "audio_jaw"),
+            ("V20", "as20", "retarget_bvh"),
+            ("V21", "as21", "key_face"),
+        )
+        modules_box = layout.box()
+        modules_box.label(text="Modules installés et activés")
+        for label, namespace, operator_name in modules:
+            available = _module_available(namespace, operator_name)
+            modules_box.label(
+                text=label + (" : actif" if available else " : non détecté"),
+                icon='CHECKMARK' if available else 'ERROR'
+            )
+        if not all(_module_available(namespace, operator_name)
+                   for _label, namespace, operator_name in modules):
+            modules_box.label(
+                text="Active les modules manquants dans les préférences Blender.",
+                icon='INFO'
+            )
 
         box = layout.box()
         box.label(text="1. Scene et personnage", icon='OUTLINER_OB_MESH')
