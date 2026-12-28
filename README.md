@@ -2,8 +2,8 @@
 
 Projet local en français pour apprendre et préparer des animations dans Blender. Fonctionne sans clé API ni service cloud une fois Blender et le dépôt disponibles localement.
 
-## Installer
-Dans Blender, ouvre **Édition → Préférences → Extensions/Add-ons → Installer depuis le disque**, sélectionne `blender_addon/animation_studio_v13.py`, active l'extension. Dans la Vue 3D, touche **N** puis **Studio Anim**.
+## Installer (Windows 11)
+La seule dépendance externe est Blender, à installer une première fois. Aucune bibliothèque Python tierce n'est nécessaire. Après avoir téléchargé le dépôt et lancé Blender une fois, ouvre PowerShell dans le dépôt et exécute `Set-ExecutionPolicy -Scope Process Bypass` puis `.\\scripts\\install_windows.ps1`. Le script copie V13/V14 dans les dossiers Add-ons des versions Blender détectées et crée les dossiers de travail. Guide détaillé : [docs/INSTALLATION_HORS_LIGNE.md](docs/INSTALLATION_HORS_LIGNE.md). Ensuite, active V13 et V14 dans les préférences Blender.
 
 ## Fonctions disponibles
 - Préparer une scène légère avec sol, caméra, lumière et moteur Eevee.
